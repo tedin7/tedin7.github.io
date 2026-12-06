@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Connect-to-Forge Readiness Scanner | Tommaso De Rosa</title>
+<meta name="description" content="Paste an Atlassian Connect descriptor, see which parts break at end of support on Jan 31, 2027, and the Forge equivalent for each. Runs 100% in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Connect-to-Forge Readiness Scanner | Tommaso De Rosa">
+<meta property="og:description" content="Paste an Atlassian Connect descriptor, see which parts break at end of support on Jan 31, 2027, and the Forge equivalent for each. Runs 100% in your browser.">
+<meta property="og:url" content="https://tedin7.github.io/forge-scanner.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Connect-to-Forge Readiness Scanner | Tommaso De Rosa">
+<meta name="twitter:description" content="Paste an Atlassian Connect descriptor, see which parts break at end of support on Jan 31, 2027, and the Forge equivalent for each. Runs 100% in your browser.">
+<link rel="canonical" href="https://tedin7.github.io/forge-scanner.html">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac2)}code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1318;padding:1px 6px;border-radius:5px;font-size:.9em}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);z-index:5}
+header.top .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav a{margin-left:18px;color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--tx)}
+.hero{padding:72px 0 40px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--ac)}h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mu);font-size:18px;max-width:700px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{color:var(--mu);margin:6px 0}
+.tag{display:inline-block;font-size:12px;color:var(--ac);border:1px solid #1f4a45;border-radius:99px;padding:1px 9px;margin-right:6px}
+ul{padding-left:18px;color:var(--mu)}li{margin:3px 0}
+.price{font-size:30px;font-weight:700}
+.calc{display:grid;gap:20px;grid-template-columns:1fr 1fr}@media(max-width:760px){.calc{grid-template-columns:1fr}nav{display:none}}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+select,input[type=text]{width:100%;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row b{color:var(--tx)}.tot{font-size:26px;color:var(--ac)}
+.note{border-left:3px solid var(--warn);background:#1a1710;padding:12px 16px;border-radius:6px;color:#e8d9a8}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mu);font-weight:500}
+footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+
+input[type=number],textarea{width:100%;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px;font-family:inherit}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:260px}
+input[type=range]{width:100%}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.hi{background:#3b1418;color:#fca5a5}.me{background:#3a2c0a;color:#fcd34d}.lo{background:#0f2e2a;color:#5eead4}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><strong><a href="index.html" style="color:inherit;text-decoration:none">Tommaso De Rosa <span style="color:var(--mu);font-weight:400">/ engineering</span></a></strong>
+<nav style="display:block"><a href="index.html">Home</a><a href="forge-scanner.html">Forge Scanner</a><a href="moe-calculator.html">MoE Calculator</a><a href="sow-preview.html">Mini-SOW</a></nav></div></header>
+
+<main class="w">
+<div class="hero" style="padding-bottom:20px">
+<span class="tag">Free tool</span><span class="tag">100% client-side</span><span class="tag">No upload</span>
+<h1>Connect-to-<span>Forge</span> readiness scanner</h1>
+<p class="lead">Paste your <code>atlassian-connect.json</code>. The analysis runs entirely in your browser: nothing is uploaded, stored or sent to any server. Atlassian Connect reaches end of support on <b>Jan 31, 2027</b>.</p>
+</div>
+<section style="border-top:0;padding-top:0">
+<div class="calc">
+<div class="card"><h3>Your Connect descriptor</h3>
+<textarea id="inp" spellcheck="false" placeholder='{"key":"my-app","modules":{...}}'></textarea>
+<p style="margin-top:12px"><button class="btn" id="go">Scan descriptor</button> <button class="btn alt" id="sample">Load Sample Connect App</button> <button class="btn alt" id="clr">Clear</button></p>
+<p style="font-size:13px">Parsing uses <code>JSON.parse</code> in this page. Check the network tab: no requests are made.</p></div>
+<div class="card" id="out"><h3>Result</h3><p>Paste a descriptor or load the sample, then press Scan.</p></div>
+</div>
+<div class="note" style="margin-top:20px">Honest limits: this is a static heuristic scan of the descriptor only. It cannot see your backend code, database, or Marketplace listing constraints. Effort bands are rough planning estimates, not a quote. Forge module names below are the real Forge equivalents, but some Connect features have no one-to-one match and are marked as redesign.</div>
+</section>
+<section id="offer"><h2>Want it done in 48 hours?</h2>
+<p class="lead" style="font-size:16px">Fixed-scope Atlassian Forge Audit and Private Install offer: <b>$1,200</b> Single-App Private Install + 12m Partner License, <b>$1,900</b> Full 3-App Audit Suite, <b>$1,490</b> ForgeTest + Xray/Zephyr 48h Migration.</p>
+<p><a class="btn" id="mail" href="mailto:tommasoderosa94@gmail.com?subject=Forge%20migration%20scan">Email me your scan result</a> <a class="btn alt" href="sow-preview.html">See the 1-page Mini-SOW</a> <a class="btn alt" href="index.html#sprints">All offers</a></p></section>
+</main>
+<footer><div class="w">Contact: <a href="mailto:tommasoderosa94@gmail.com">tommasoderosa94@gmail.com</a>. No payment is taken on this site. Prices are offer prices; the signed Mini-SOW is binding.</div></footer>
+<script>
+const MAP=[
+ {k:"generalPages",path:["modules","generalPages"],fe:"jira:projectPage / jira:globalPage (or confluence:spacePage / confluence:globalPage)",pts:2,note:"Rebuild the page as a Forge UI Kit or Custom UI module."},
+ {k:"webPanels",path:["modules","webPanels"],fe:"jira:issuePanel (Jira) / confluence:contentBylineItem (Confluence)",pts:2,note:"Panel rendering moves to Forge resolvers or Custom UI."},
+ {k:"jiraIssueContents",path:["modules","jiraIssueContents"],fe:"jira:issuePanel (closest match; layout control differs)",pts:3,note:"Redesign review needed: issue content layout is more constrained in Forge."},
+ {k:"dynamicContentMacros",path:["modules","dynamicContentMacros"],fe:"confluence:macro",pts:3,note:"Macro rendering and config move to Forge; check dynamic body handling."},
+ {k:"webhooks",path:["modules","webhooks"],fe:"trigger (product events, e.g. avi:jira:created:issue)",pts:2,note:"Webhook endpoints become Forge trigger functions or remote handlers."},
+ {k:"lifecycle",path:["lifecycle"],fe:"trigger on avi:forge:installed:app and avi:forge:upgraded:app",pts:2,note:"Forge has no installed/uninstalled callback URL; use lifecycle events and handle cleanup differently."},
+ {k:"authentication.type: jwt",path:["authentication","type"],val:"jwt",fe:"Forge Invocation Token (FIT) with remotes[].operations: [compute]",pts:4,note:"Replace JWT install handshake and signed-request checks with FIT verification on your remote."},
+ {k:"scopes",path:["scopes"],fe:"permissions.scopes in manifest.yml (Forge scope names differ, e.g. read:jira-work)",pts:1,note:"Map each Connect scope to its Forge scope; review for least privilege."},
+ {k:"conditions",anyKey:"conditions",fe:"Handled in resolver logic or module display conditions (no direct manifest equivalent for all cases)",pts:2,note:"Re-implement visibility rules in code."},
+ {k:"dialogs",path:["modules","dialogs"],fe:"Forge modal (UI Kit Modal or Custom UI view.open())",pts:2,note:"Dialog modules become in-app modals."}
+];
+const SAMPLE={key:"acme-timesheets",name:"Acme Timesheets",baseUrl:"https://timesheets.example.com",authentication:{type:"jwt"},lifecycle:{installed:"/lifecycle/installed",uninstalled:"/lifecycle/uninstalled"},scopes:["READ","WRITE"],modules:{generalPages:[{key:"ts-page",url:"/page",name:{value:"Timesheets"}}],webPanels:[{key:"ts-panel",location:"atl.jira.view.issue.right.context",url:"/panel?issue={issue.key}",conditions:[{condition:"user_is_logged_in"}]}],jiraIssueContents:[{key:"ts-content",url:"/content"}],dynamicContentMacros:[{key:"ts-macro",url:"/macro"}],webhooks:[{event:"jira:issue_updated",url:"/hooks/issue"}],dialogs:[{key:"ts-dialog",url:"/dialog"}]}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function get(o,p){for(const k of p){if(o==null||typeof o!=="object"||!(k in o))return undefined;o=o[k];}return o;}
+function hasKey(o,key){if(o&&typeof o==="object"){if(!Array.isArray(o)&&key in o)return true;return Object.values(o).some(v=>hasKey(v,key));}return false;}
+function count(v){return Array.isArray(v)?v.length:(v==null?0:1);}
+function scan(d){
+ const hits=[];
+ for(const m of MAP){
+  let present=false,n=1;
+  if(m.anyKey){present=hasKey(d,m.anyKey);}
+  else{const v=get(d,m.path);if(m.val){present=v===m.val;}else if(v!==undefined){present=!(Array.isArray(v)&&!v.length);n=count(v);}}
+  if(present)hits.push({...m,n});
+ }
+ return hits;
+}
+function render(d){
+ const hits=scan(d);
+ const mods=get(d,["modules"])||{};const total=Object.values(mods).reduce((a,v)=>a+count(v),0);
+ let pts=hits.reduce((a,h)=>a+h.pts+Math.min(h.n-1,5)*0.5,0);
+ const base=1.5;pts+=hits.length?base:0;
+ const hasBackend=!!d.baseUrl;
+ if(hasBackend)pts+=1;
+ const days=Math.max(1,Math.round(pts*0.8));
+ let tier,cls,advice;
+ if(!hits.length){tier="Low (nothing flagged)";cls="lo";advice="No deprecated Connect descriptors found in this file. Check other modules and your backend manually."}
+ else if(pts<=8){tier="Low";cls="lo";advice="Small surface. Typically a single focused sprint."}
+ else if(pts<=16){tier="Medium";cls="me";advice="Several modules and an auth change. Plan for a 48h audit first, then phased build."}
+ else{tier="High";cls="hi";advice="Wide surface with auth, lifecycle and UI changes. Audit first, then staged migration before Jan 31, 2027."}
+ let h='<h3>Result</h3>';
+ h+='<div class="row"><span>App</span><b>'+esc(d.key||d.name||"(unnamed)")+'</b></div>';
+ h+='<div class="row"><span>Modules found</span><b>'+total+'</b></div>';
+ h+='<div class="row"><span>Deprecated descriptors flagged</span><b>'+hits.length+'</b></div>';
+ h+='<div class="row"><span>Migration risk tier</span><b><span class="pill '+cls+'">'+tier+'</span></b></div>';
+ h+='<div class="row"><span>Rough effort (engineer-days)</span><b>~'+days+(hits.length?' (range '+Math.max(1,Math.floor(days*0.7))+' to '+Math.ceil(days*1.5)+')':'')+'</b></div>';
+ h+='<p>'+advice+'</p>';
+ if(hasBackend)h+='<p>Your backend at <code>'+esc(d.baseUrl)+'</code> can stay hosted by you: declare it under <code>remotes</code> with <code>operations: [compute]</code> (Forge Remote) and verify the FIT.</p>';
+ if(hits.length){h+='<table><tr><th>Connect</th><th>Forge equivalent</th></tr>';
+  for(const x of hits)h+='<tr><td><code>'+esc(x.k)+'</code>'+(x.n>1?' x'+x.n:'')+'</td><td>'+esc(x.fe)+'<br><span style="color:var(--mu);font-size:13px">'+esc(x.note)+'</span></td></tr>';
+  h+='</table>';}
+ $("out").innerHTML=h;
+ const body="Hello Tommaso,\n\nI ran the Forge readiness scanner.\nApp: "+(d.key||"")+"\nFlagged: "+hits.map(x=>x.k).join(", ")+"\nRisk tier: "+tier+"\nRough effort: ~"+days+" days\n\nPlease send a Mini-SOW.";
+ $("mail").href="mailto:tommasoderosa94@gmail.com?subject="+encodeURIComponent("Forge migration scan: "+(d.key||"app"))+"&body="+encodeURIComponent(body);
+}
+$("go").onclick=()=>{let d;try{d=JSON.parse($("inp").value);}catch(e){$("out").innerHTML='<h3>Result</h3><p style="color:#fca5a5">Invalid JSON: '+esc(e.message)+'</p>';return;}
+ if(!d||typeof d!=="object"||Array.isArray(d)){$("out").innerHTML='<h3>Result</h3><p style="color:#fca5a5">Expected a JSON object.</p>';return;}render(d);};
+$("sample").onclick=()=>{$("inp").value=JSON.stringify(SAMPLE,null,2);$("go").onclick();};
+$("clr").onclick=()=>{$("inp").value="";$("out").innerHTML="<h3>Result</h3><p>Paste a descriptor or load the sample, then press Scan.</p>";};
+</script>
+</body>
+</html>

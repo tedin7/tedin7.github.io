@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1T MoE Hardware and $/M-Token Calculator | Tommaso De Rosa</title>
+<meta name="description" content="Compare cloud multi-GPU hosting with one 96 GB GPU plus 176 GB RAM running Ergo-1.0-Compact. Break-even months and monthly savings, with quality trade-offs disclosed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1T MoE Hardware and $/M-Token Calculator | Tommaso De Rosa">
+<meta property="og:description" content="Compare cloud multi-GPU hosting with one 96 GB GPU plus 176 GB RAM running Ergo-1.0-Compact. Break-even months and monthly savings, with quality trade-offs disclosed.">
+<meta property="og:url" content="https://tedin7.github.io/moe-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1T MoE Hardware and $/M-Token Calculator | Tommaso De Rosa">
+<meta name="twitter:description" content="Compare cloud multi-GPU hosting with one 96 GB GPU plus 176 GB RAM running Ergo-1.0-Compact. Break-even months and monthly savings, with quality trade-offs disclosed.">
+<link rel="canonical" href="https://tedin7.github.io/moe-calculator.html">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac2)}code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1318;padding:1px 6px;border-radius:5px;font-size:.9em}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);z-index:5}
+header.top .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav a{margin-left:18px;color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--tx)}
+.hero{padding:72px 0 40px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--ac)}h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mu);font-size:18px;max-width:700px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{color:var(--mu);margin:6px 0}
+.tag{display:inline-block;font-size:12px;color:var(--ac);border:1px solid #1f4a45;border-radius:99px;padding:1px 9px;margin-right:6px}
+ul{padding-left:18px;color:var(--mu)}li{margin:3px 0}
+.price{font-size:30px;font-weight:700}
+.calc{display:grid;gap:20px;grid-template-columns:1fr 1fr}@media(max-width:760px){.calc{grid-template-columns:1fr}nav{display:none}}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+select,input[type=text]{width:100%;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row b{color:var(--tx)}.tot{font-size:26px;color:var(--ac)}
+.note{border-left:3px solid var(--warn);background:#1a1710;padding:12px 16px;border-radius:6px;color:#e8d9a8}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mu);font-weight:500}
+footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+
+input[type=number],textarea{width:100%;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px;font-family:inherit}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:260px}
+input[type=range]{width:100%}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.hi{background:#3b1418;color:#fca5a5}.me{background:#3a2c0a;color:#fcd34d}.lo{background:#0f2e2a;color:#5eead4}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><strong><a href="index.html" style="color:inherit;text-decoration:none">Tommaso De Rosa <span style="color:var(--mu);font-weight:400">/ engineering</span></a></strong>
+<nav style="display:block"><a href="index.html">Home</a><a href="forge-scanner.html">Forge Scanner</a><a href="moe-calculator.html">MoE Calculator</a><a href="sow-preview.html">Mini-SOW</a></nav></div></header>
+
+<main class="w">
+<div class="hero" style="padding-bottom:20px">
+<span class="tag">Free tool</span><span class="tag">100% client-side</span><span class="tag">Editable assumptions</span>
+<h1>1T MoE: cloud GPUs vs <span>one 96 GB card</span></h1>
+<p class="lead">Estimate monthly cost, break-even and $/M tokens for a cloud multi-GPU host versus <b>1x 96 GB GPU (RTX PRO 6000 Blackwell) + 176 GB RAM</b> running <b>Ergo-1.0-Compact</b>. Everything runs in your browser.</p>
+</div>
+<section style="border-top:0;padding-top:0">
+<div class="calc">
+<div class="card"><h3>Inputs</h3>
+<label>Cloud preset (rates are editable assumptions, not quotes)</label>
+<select id="preset"><option value="8,2.50">8x H100 (assumed $2.50/GPU-hr)</option><option value="4,2.50">4x H100 (assumed $2.50/GPU-hr)</option><option value="8,2.20">RunPod 8x H100 (assumed $2.20/GPU-hr)</option><option value="custom">Custom</option></select>
+<label>Cloud GPUs: <b id="vg"></b></label><input type="range" id="g" min="1" max="16" step="1" value="8">
+<label>Cloud $ per GPU-hour (your assumption): <b id="vr"></b></label><input type="number" id="r" min="0" step="0.05" value="2.50">
+<label>Cloud VRAM per GPU (GB)</label><input type="number" id="vram" min="8" value="80">
+<label>Model weights size (GB): <b id="vm"></b></label><input type="range" id="m" min="50" max="2200" step="0.5" value="207.5">
+<label>Throughput target (tok/s per stream): <b id="vt"></b></label><input type="range" id="t" min="1" max="100" step="1" value="20">
+<label>Hours per day the service runs: <b id="vh"></b></label><input type="range" id="h" min="1" max="24" step="1" value="8">
+<label>Local hardware cost, one-time $ (your assumption)</label><input type="number" id="hw" min="0" step="100" value="12500">
+<label>Local power draw (W) and $/kWh</label><div style="display:flex;gap:8px"><input type="number" id="w" value="700"><input type="number" id="kwh" step="0.01" value="0.25"></div>
+<p style="margin-top:12px"><button class="btn" id="ergo">Load Ergo-1.0-Compact preset</button></p>
+</div>
+<div class="card"><h3>Result</h3><div id="out"></div></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Quality disclosure.</b> <code>Ergo-1.0-Compact</code> is a compact GGUF of <b>207.50 GB</b> measured at <b>21.05 tok/s</b> on the 96 GB GPU + 176 GB RAM setup (single stream). Versus the 2.2 TB BF16 original it scores <b>-9.1 pp</b> on HumanEval and <b>-8.8 pp</b> on Standard-364. It is not lossless relative to BF16. Cloud rates, hardware price and power cost above are placeholders you should replace with real quotes. Cloud throughput is not modeled: this tool only tests whether your target tok/s is met by the local figure.</div>
+</section>
+<section id="offer"><h2>Want it running on your box?</h2>
+<p class="lead" style="font-size:16px">Single-GPU MoE Sprint: <b>$1,500</b> 48h Audit and Benchmark Sprint (tok/s at your real contexts, memory budget, ranked changes), or <b>$2,500</b> Custom Quant/Offload + Production Deploy Sprint.</p>
+<p><a class="btn" id="mail" href="mailto:tommasoderosa94@gmail.com?subject=Single-GPU%20MoE%20Sprint">Email me these numbers</a> <a class="btn alt" href="sow-preview.html">See the 1-page Mini-SOW</a> <a class="btn alt" href="index.html#sprints">All offers</a></p></section>
+</main>
+<footer><div class="w">Contact: <a href="mailto:tommasoderosa94@gmail.com">tommasoderosa94@gmail.com</a>. No payment is taken on this site. Prices are offer prices; the signed Mini-SOW is binding.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const LOCAL_TPS=21.05,LOCAL_GB=207.5,LOCAL_VRAM=96,LOCAL_RAM=176;
+const money=x=>"$"+Math.round(x).toLocaleString("en-US");
+const money2=x=>"$"+x.toFixed(2);
+function calc(){
+ const g=+$("g").value,r=+$("r").value||0,vram=+$("vram").value||0,m=+$("m").value,t=+$("t").value,hrs=+$("h").value,hw=+$("hw").value||0,w=+$("w").value||0,kwh=+$("kwh").value||0;
+ $("vg").textContent=g+"x";$("vr").textContent="$"+r.toFixed(2);$("vm").textContent=m+" GB";$("vt").textContent=t;$("vh").textContent=hrs;
+ const days=30.4,hours=hrs*days;
+ const cloud=g*r*hours;
+ const power=w/1000*kwh*hours;
+ const save=cloud-power;
+ const be=save>0?hw/save:Infinity;
+ const cloudFit=g*vram>=m*1.1,localFit=(LOCAL_VRAM+LOCAL_RAM)>=m*1.1;
+ const tokM=LOCAL_TPS*3600*hours/1e6;
+ const cpm=tokM>0?(power+hw/36)/tokM:0;
+ let h="";
+ h+='<div class="row"><span>Cloud cost / month</span><b>'+money(cloud)+'</b></div>';
+ h+='<div class="row"><span>Local power cost / month</span><b>'+money(power)+'</b></div>';
+ h+='<div class="row"><span>Monthly savings (cloud minus power)</span><b class="tot">'+(save>0?money(save):"none")+'</b></div>';
+ h+='<div class="row"><span>Break-even on hardware</span><b>'+(isFinite(be)?be.toFixed(1)+" months":"never at these inputs")+'</b></div>';
+ h+='<div class="row"><span>Local $/M tokens (power + hardware over 36 months, one stream at full duty)</span><b>'+money2(cpm)+'</b></div>';
+ h+='<div class="row"><span>Local throughput vs target</span><b>'+LOCAL_TPS+' vs '+t+' tok/s '+(LOCAL_TPS>=t?"(met)":"(NOT met)")+'</b></div>';
+ h+='<div class="row"><span>Fits cloud VRAM ('+g*vram+' GB)</span><b>'+(cloudFit?"yes":"no, needs more GPUs")+'</b></div>';
+ h+='<div class="row"><span>Fits local 96 GB + 176 GB RAM</span><b>'+(localFit?"yes (with offload)":"no, "+m+" GB is too big")+'</b></div>';
+ if(m>LOCAL_GB+0.5)h+='<p style="color:#fcd34d">Models above 207.5 GB are outside the measured Ergo-1.0-Compact preset; local tok/s will differ.</p>';
+ $("out").innerHTML=h;
+ const body="Hello Tommaso,\n\nMoE calculator numbers:\nCloud: "+g+"x GPU at $"+r.toFixed(2)+"/GPU-hr, "+hrs+" h/day = "+money(cloud)+"/month\nLocal power: "+money(power)+"/month\nBreak-even: "+(isFinite(be)?be.toFixed(1)+" months":"n/a")+"\n\nPlease send a Mini-SOW for the Single-GPU MoE Sprint.";
+ $("mail").href="mailto:tommasoderosa94@gmail.com?subject="+encodeURIComponent("Single-GPU MoE Sprint")+"&body="+encodeURIComponent(body);
+}
+$("preset").onchange=e=>{if(e.target.value!=="custom"){const[a,b]=e.target.value.split(",");$("g").value=a;$("r").value=b;}calc();};
+$("ergo").onclick=()=>{$("m").value=207.5;$("t").value=20;$("preset").value="8,2.50";$("g").value=8;$("r").value=2.5;$("vram").value=80;$("h").value=8;$("hw").value=12500;$("w").value=700;$("kwh").value=0.25;calc();};
+["g","r","vram","m","t","h","hw","w","kwh"].forEach(i=>$(i).addEventListener("input",()=>{if(i==="g"||i==="r")$("preset").value="custom";calc();}));
+calc();
+</script>
+</body>
+</html>
