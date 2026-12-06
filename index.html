@@ -79,6 +79,10 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 <div class="card"><span class="tag">Production Incidents</span><h3>48h Production Crisis Rescue</h3>
 <p><b>$1,500</b>: 24-48h Root-Cause Triage and Hotfix PR (Next.js SSR/TTFB/memory leaks, Cloudflare 520/524/WAF/Tunnel outages, PostgreSQL deadlocks and pool exhaustion, FastAPI/vLLM OOMs).</p>
 <p><b>$2,500</b>: 48h Full Rescue + Load/Regression Hardening (fix, load test, regression tests, runbook).</p></div>
+<div class="card"><span class="tag">Multi-Agent Coding</span><h3>Subtask Multi-Agent MCP Team Setup</h3>
+<p>Open source (MIT) local delegation scheduler: one MCP server and CLI for Claude Code, Codex, Kimi Code and OpenCode. <a href="https://github.com/tedin7/subtask" rel="noopener">tedin7/subtask</a></p>
+<p><b>$149</b>: Team Support &amp; Priority License (priority async support for your team, install help, routing and budget questions answered).</p>
+<p><b>$950</b>: 48h Team Multi-Agent Pipeline + Budget Guardrails Setup (install on your team machines, budget and slot limits, verify commands per repo, one handover call).</p></div>
 </div>
 </section>
 
@@ -164,7 +168,9 @@ const SPRINTS = {
   pg1:{name:"PostgreSQL/ClickHouse 48h Read-Only Audit & Prioritized Fix Plan",fee:1500},
   pg2:{name:"PostgreSQL/ClickHouse 72h Audit + Tested Migration/Index PRs",fee:2500},
   cr1:{name:"48h Production Crisis Rescue: Root-Cause Triage & Hotfix PR",fee:1500},
-  cr2:{name:"48h Production Crisis Rescue: Full Rescue + Load/Regression Hardening",fee:2500}
+  cr2:{name:"48h Production Crisis Rescue: Full Rescue + Load/Regression Hardening",fee:2500},
+  sub1:{name:"Subtask MCP: Team Support & Priority License",fee:149},
+  sub2:{name:"Subtask MCP: 48h Team Multi-Agent Pipeline + Budget Guardrails Setup",fee:950}
 };
 const ADDONS = [];
 const $=id=>document.getElementById(id);
