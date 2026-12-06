@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free EU 2027 E-Invoice XML Pre-Check Validator | Tommaso De Rosa</title>
+<meta name="description" content="Paste UBL 2.1 (EN 16931 / XRechnung), FatturaPA or CII XML and get a Pass/Warn/Fail pre-check. Runs 100% in your browser with DOMParser. Not official KoSIT/CEN certification.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free EU 2027 E-Invoice XML Pre-Check Validator | Tommaso De Rosa">
+<meta property="og:description" content="Paste UBL 2.1 (EN 16931 / XRechnung), FatturaPA or CII XML and get a Pass/Warn/Fail pre-check. Runs 100% in your browser with DOMParser. Not official KoSIT/CEN certification.">
+<meta property="og:url" content="https://tedin7.github.io/einvoice-validator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free EU 2027 E-Invoice XML Pre-Check Validator | Tommaso De Rosa">
+<meta name="twitter:description" content="Paste UBL 2.1 (EN 16931 / XRechnung), FatturaPA or CII XML and get a Pass/Warn/Fail pre-check. Runs 100% in your browser with DOMParser. Not official KoSIT/CEN certification.">
+<link rel="canonical" href="https://tedin7.github.io/einvoice-validator.html">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac2)}code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1318;padding:1px 6px;border-radius:5px;font-size:.9em}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);z-index:5}
+header.top .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav a{margin-left:18px;color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--tx)}
+.hero{padding:72px 0 40px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--ac)}h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mu);font-size:18px;max-width:700px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{color:var(--mu);margin:6px 0}
+.tag{display:inline-block;font-size:12px;color:var(--ac);border:1px solid #1f4a45;border-radius:99px;padding:1px 9px;margin-right:6px}
+ul{padding-left:18px;color:var(--mu)}li{margin:3px 0}
+.price{font-size:30px;font-weight:700}
+.calc{display:grid;gap:20px;grid-template-columns:1fr 1fr}@media(max-width:760px){.calc{grid-template-columns:1fr}nav{display:none}}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+select,input[type=text]{width:100%;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row b{color:var(--tx)}.tot{font-size:26px;color:var(--ac)}
+.note{border-left:3px solid var(--warn);background:#1a1710;padding:12px 16px;border-radius:6px;color:#e8d9a8}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mu);font-weight:500}
+footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+
+input[type=number],textarea{width:100%;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px;font-family:inherit}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:260px}
+input[type=range]{width:100%}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.hi{background:#3b1418;color:#fca5a5}.me{background:#3a2c0a;color:#fcd34d}.lo{background:#0f2e2a;color:#5eead4}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a href="index.html" style="color:var(--tx);text-decoration:none;font-weight:600">Tommaso De Rosa</a><nav><a href="index.html#tools">Free Tools</a><a href="sow-preview.html">SOW preview</a></nav></div></header>
+<main class="w">
+<div class="hero"><h1>EU 2027 <span>E-Invoice XML</span> Pre-Check</h1>
+<p class="lead">Paste or load an invoice XML. Get a fast Pass/Warn/Fail table for structure, mandatory fields, BR-DE-15 and totals math.</p></div>
+<div class="note"><b>Honest scope.</b> (a) Validation runs 100% locally in your browser using DOMParser. No invoice data leaves your machine. (b) This is a fast structural pre-check of mandatory EN 16931 / XRechnung fields (including BR-DE-15 BuyerReference / Leitweg-ID) and FatturaPA basics. It is a pre-check, NOT official KoSIT or CEN Schematron certification. Run the official validators before go-live.</div>
+<section style="border-top:0">
+<p><button class="btn" id="s1">Load Sample UBL 2.1 (EN 16931 / XRechnung)</button> <button class="btn alt" id="s2">Load Sample FatturaPA 1.2</button> <label style="display:inline-block;margin-left:8px">or file: <input type="file" id="f" accept=".xml,text/xml,application/xml"></label></p>
+<textarea id="x" spellcheck="false" placeholder="Paste invoice XML here"></textarea>
+<p><button class="btn" id="go">Run pre-check</button> <label style="display:inline-block;margin-left:8px"><input type="checkbox" id="de" checked> German B2B/B2G (apply BR-DE-15)</label></p>
+<div id="out"></div>
+</section>
+<section>
+<h2>Need this wired into your pipeline?</h2>
+<p class="lead" style="font-size:16px">Drop-In Docker E-Invoice SDK: <b>$1,200</b> single pipeline or <b>$1,900</b> full package, fixed scope, 50% upfront, invoice by email. Official validators integrated in the container, not just a pre-check.</p>
+<p><a class="btn" href="sow-preview.html">See the SOW preview</a> <a class="btn alt" id="mail" href="mailto:tommasoderosa94@gmail.com?subject=Drop-In%20Docker%20E-Invoice%20SDK">Email Tommaso</a></p>
+</section>
+</main>
+<footer><div class="w">Contact: <a href="mailto:tommasoderosa94@gmail.com">tommasoderosa94@gmail.com</a>. <a href="index.html">Back to all tools</a></div></footer>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var UBL='<?xml version="1.0" encoding="UTF-8"?>\n<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">\n <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>\n <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>\n <cbc:ID>RE-2027-0001</cbc:ID>\n <cbc:IssueDate>2027-01-15</cbc:IssueDate>\n <cbc:DueDate>2027-02-14</cbc:DueDate>\n <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>\n <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>\n <cbc:BuyerReference>04011000-12345-34</cbc:BuyerReference>\n <cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Muster Software GmbH</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:CityName>Berlin</cbc:CityName><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>DE123456789</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Muster Software GmbH</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty>\n <cac:AccountingCustomerParty><cac:Party><cac:PartyLegalEntity><cbc:RegistrationName>Beispiel Behoerde</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty>\n <cac:TaxTotal><cbc:TaxAmount currencyID="EUR">190.00</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID="EUR">1000.00</cbc:TaxableAmount><cbc:TaxAmount currencyID="EUR">190.00</cbc:TaxAmount></cac:TaxSubtotal></cac:TaxTotal>\n <cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID="EUR">1000.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID="EUR">1000.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID="EUR">1190.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID="EUR">1190.00</cbc:PayableAmount></cac:LegalMonetaryTotal>\n <cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode="C62">10</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">1000.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Consulting hour</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID="EUR">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>\n</Invoice>';
+var FPA='<?xml version="1.0" encoding="UTF-8"?>\n<p:FatturaElettronica versione="FPR12" xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2">\n <FatturaElettronicaHeader>\n  <DatiTrasmissione><IdTrasmittente><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdTrasmittente><ProgressivoInvio>00001</ProgressivoInvio><FormatoTrasmissione>FPR12</FormatoTrasmissione><CodiceDestinatario>0000000</CodiceDestinatario></DatiTrasmissione>\n  <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA><Anagrafica><Denominazione>Esempio Srl</Denominazione></Anagrafica><RegimeFiscale>RF01</RegimeFiscale></DatiAnagrafici></CedentePrestatore>\n  <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>09876543210</IdCodice></IdFiscaleIVA><Anagrafica><Denominazione>Cliente Spa</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n </FatturaElettronicaHeader>\n <FatturaElettronicaBody>\n  <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-15</Data><Numero>1/2027</Numero><ImportoTotaleDocumento>1220.00</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n  <DatiBeniServizi><DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>Servizio</Descrizione><PrezzoTotale>1000.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee><DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>1000.00</ImponibileImporto><Imposta>220.00</Imposta></DatiRiepilogo></DatiBeniServizi>\n </FatturaElettronicaBody>\n</p:FatturaElettronica>';
+function all(doc,n){return Array.prototype.slice.call(doc.getElementsByTagNameNS("*",n))}
+function first(doc,n){var a=all(doc,n);return a.length?a[0]:null}
+function txt(doc,n){var e=first(doc,n);return e?e.textContent.trim():""}
+function num(s){var v=parseFloat(String(s).replace(",","."));return isNaN(v)?null:v}
+function close(a,b){return Math.abs(a-b)<0.015}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function run(xml,de){
+ var R=[];function add(st,rule,msg){R.push([st,rule,msg])}
+ if(!xml.trim()){add("Fail","INPUT","No XML provided.");return R}
+ var doc=new DOMParser().parseFromString(xml,"application/xml");
+ var pe=doc.getElementsByTagName("parsererror");
+ if(pe.length){add("Fail","XML","Not well-formed: "+pe[0].textContent.split("\n")[0].slice(0,160));return R}
+ add("Pass","XML","Well-formed XML.");
+ var root=doc.documentElement.localName;
+ if(root==="Invoice"||root==="CreditNote"){ubl(doc,de,add,root)}
+ else if(/^FatturaElettronica/.test(root)){fpa(doc,add)}
+ else if(root==="CrossIndustryInvoice"){cii(doc,de,add)}
+ else add("Fail","FORMAT","Unknown root element <"+root+">. Expected Invoice, CreditNote, FatturaElettronica or CrossIndustryInvoice.");
+ return R}
+function need(doc,add,tag,rule,label){var v=txt(doc,tag);if(v)add("Pass",rule,label+" present: "+v.slice(0,60));else add("Fail",rule,label+" missing (<"+tag+">).");return v}
+function ubl(doc,de,add,root){
+ add("Pass","FORMAT","Detected UBL 2.1 "+root+".");
+ var cz=txt(doc,"CustomizationID");
+ if(cz){add("Pass","BT-24","CustomizationID present.");if(de&&cz.indexOf("xrechnung")<0)add("Warn","BR-DE-21","German context: CustomizationID does not reference XRechnung.")}else add("Fail","BT-24","CustomizationID missing.");
+ need(doc,add,"ID","BT-1","Invoice number");
+ need(doc,add,"IssueDate","BT-2","Issue date");
+ need(doc,add,"InvoiceTypeCode","BT-3","Invoice type code");
+ if(root==="CreditNote"&&!first(doc,"CreditNoteTypeCode")){}
+ need(doc,add,"DocumentCurrencyCode","BT-5","Currency");
+ var br=txt(doc,"BuyerReference");
+ if(br)add("Pass","BR-DE-15","BuyerReference / Leitweg-ID present: "+br);
+ else if(de)add("Fail","BR-DE-15","BuyerReference (BT-10) missing. XRechnung requires it; for public sector use the Leitweg-ID.");
+ else add("Warn","BT-10","BuyerReference missing (required for XRechnung / German B2G).");
+ var sp=first(doc,"AccountingSupplierParty"),cp=first(doc,"AccountingCustomerParty");
+ if(sp&&(txt(sp,"RegistrationName")||txt(sp,"Name")))add("Pass","BT-27","Seller name present.");else add("Fail","BT-27","Seller name missing.");
+ if(sp&&txt(sp,"CompanyID"))add("Pass","BT-31","Seller VAT / tax ID present.");else add("Warn","BT-31","Seller VAT identifier not found.");
+ if(sp&&first(sp,"IdentificationCode"))add("Pass","BT-40","Seller country code present.");else add("Fail","BT-40","Seller country code missing.");
+ if(cp&&(txt(cp,"RegistrationName")||txt(cp,"Name")))add("Pass","BT-44","Buyer name present.");else add("Fail","BT-44","Buyer name missing.");
+ var lines=all(doc,root==="CreditNote"?"CreditNoteLine":"InvoiceLine");
+ if(lines.length)add("Pass","BG-25",lines.length+" invoice line(s).");else add("Fail","BG-25","No invoice lines.");
+ var lt=first(doc,"LegalMonetaryTotal");
+ if(!lt){add("Fail","BG-22","LegalMonetaryTotal missing.");return}
+ var le=num(txt(lt,"LineExtensionAmount")),te=num(txt(lt,"TaxExclusiveAmount")),ti=num(txt(lt,"TaxInclusiveAmount")),pa=num(txt(lt,"PayableAmount"));
+ if(le===null||te===null||ti===null||pa===null){add("Fail","BG-22","One of LineExtension, TaxExclusive, TaxInclusive or Payable amount is missing.");return}
+ var s=0,ok=true;lines.forEach(function(l){var v=num(txt(l,"LineExtensionAmount"));if(v===null)ok=false;else s+=v});
+ if(ok&&lines.length){if(close(s,le))add("Pass","BR-CO-10","Sum of lines equals LineExtensionAmount ("+le.toFixed(2)+").");else add("Fail","BR-CO-10","Sum of lines "+s.toFixed(2)+" differs from LineExtensionAmount "+le.toFixed(2)+".")}
+ var tt=first(doc,"TaxTotal"),tax=tt?num(txt(tt,"TaxAmount")):null;
+ if(tax===null){add("Fail","BT-110","Invoice VAT total (TaxTotal) missing.");return}
+ if(close(te+tax,ti))add("Pass","BR-CO-15","TaxExclusive + VAT equals TaxInclusive ("+ti.toFixed(2)+").");else add("Fail","BR-CO-15","TaxExclusive "+te.toFixed(2)+" + VAT "+tax.toFixed(2)+" differs from TaxInclusive "+ti.toFixed(2)+".");
+ var sub=0,hs=false;all(tt,"TaxSubtotal").forEach(function(t){var v=num(txt(t,"TaxAmount"));if(v!==null){sub+=v;hs=true}});
+ if(hs){if(close(sub,tax))add("Pass","BR-CO-14","VAT breakdown sums to total VAT.");else add("Fail","BR-CO-14","VAT breakdown "+sub.toFixed(2)+" differs from total VAT "+tax.toFixed(2)+".")}else add("Warn","BG-23","No VAT breakdown (TaxSubtotal) found.");
+ var pp=num(txt(lt,"PrepaidAmount"))||0;
+ if(close(ti-pp,pa))add("Pass","BR-CO-16","Payable amount is consistent.");else add("Fail","BR-CO-16","Payable "+pa.toFixed(2)+" differs from TaxInclusive minus prepaid ("+(ti-pp).toFixed(2)+").");
+}
+function fpa(doc,add){
+ add("Pass","FORMAT","Detected FatturaPA (root "+doc.documentElement.localName+").");
+ var v=doc.documentElement.getAttribute("versione");
+ if(v==="FPR12"||v==="FPA12")add("Pass","versione","Version "+v+".");else add("Warn","versione","Unexpected or missing versione attribute: "+(v||"none"));
+ var ft=txt(doc,"FormatoTrasmissione");if(ft)add("Pass","FormatoTrasmissione",ft);else add("Fail","FormatoTrasmissione","Missing.");
+ var cd=txt(doc,"CodiceDestinatario");if(cd){if(cd.length===7||cd.length===6)add("Pass","CodiceDestinatario",cd);else add("Fail","CodiceDestinatario","Must be 7 chars (6 for PA): "+cd)}else add("Fail","CodiceDestinatario","Missing (use 0000000 with PEC).");
+ var cp=first(doc,"CedentePrestatore");
+ if(cp&&txt(cp,"IdCodice"))add("Pass","CedentePrestatore","Seller VAT id present.");else add("Fail","CedentePrestatore","Seller IdFiscaleIVA missing.");
+ if(cp&&txt(cp,"RegimeFiscale"))add("Pass","RegimeFiscale",txt(cp,"RegimeFiscale"));else add("Fail","RegimeFiscale","Missing.");
+ var cc=first(doc,"CessionarioCommittente");
+ if(cc&&(txt(cc,"IdCodice")||txt(cc,"CodiceFiscale")))add("Pass","CessionarioCommittente","Buyer tax id present.");else add("Fail","CessionarioCommittente","Buyer IdFiscaleIVA or CodiceFiscale missing.");
+ need(doc,add,"TipoDocumento","TipoDocumento","Document type");need(doc,add,"Divisa","Divisa","Currency");need(doc,add,"Data","Data","Date");need(doc,add,"Numero","Numero","Number");
+ var tot=num(txt(doc,"ImportoTotaleDocumento")),imp=0,iva=0,rs=all(doc,"DatiRiepilogo");
+ if(!rs.length){add("Fail","DatiRiepilogo","No VAT summary block.");return}
+ rs.forEach(function(r){imp+=num(txt(r,"ImponibileImporto"))||0;iva+=num(txt(r,"Imposta"))||0});
+ if(tot===null)add("Warn","ImportoTotaleDocumento","Not present, total not checked.");
+ else if(close(imp+iva,tot))add("Pass","Totals","Imponibile + Imposta equals ImportoTotaleDocumento ("+tot.toFixed(2)+").");else add("Fail","Totals","Imponibile "+imp.toFixed(2)+" + Imposta "+iva.toFixed(2)+" differs from total "+tot.toFixed(2)+".");
+ var ls=0;all(doc,"DettaglioLinee").forEach(function(l){ls+=num(txt(l,"PrezzoTotale"))||0});
+ if(close(ls,imp))add("Pass","Lines","Line totals match taxable amount.");else add("Warn","Lines","Line totals "+ls.toFixed(2)+" differ from taxable amount "+imp.toFixed(2)+" (may be valid with discounts or rounding).");
+}
+function cii(doc,de,add){
+ add("Pass","FORMAT","Detected UN/CEFACT CII.");
+ need(doc,add,"ID","BT-1","Invoice number (first ID found)");
+ if(first(doc,"IssueDateTime"))add("Pass","BT-2","Issue date present.");else add("Fail","BT-2","IssueDateTime missing.");
+ need(doc,add,"TypeCode","BT-3","Type code");
+ need(doc,add,"InvoiceCurrencyCode","BT-5","Currency");
+ var br=first(doc,"BuyerReference");
+ if(br&&br.textContent.trim())add("Pass","BR-DE-15","BuyerReference present.");else if(de)add("Fail","BR-DE-15","BuyerReference missing.");else add("Warn","BT-10","BuyerReference missing.");
+ var h=first(doc,"SpecifiedTradeSettlementHeaderMonetarySummation");
+ if(!h){add("Fail","BG-22","Monetary summation missing.");return}
+ var te=num(txt(h,"TaxBasisTotalAmount")),tx=num(txt(h,"TaxTotalAmount")),gt=num(txt(h,"GrandTotalAmount"));
+ if(te===null||gt===null){add("Fail","BG-22","TaxBasisTotalAmount or GrandTotalAmount missing.");return}
+ if(close(te+(tx||0),gt))add("Pass","BR-CO-15","Net + VAT equals grand total.");else add("Fail","BR-CO-15","Net "+te.toFixed(2)+" + VAT "+(tx||0).toFixed(2)+" differs from grand total "+gt.toFixed(2)+".");
+ add("Warn","SCOPE","CII coverage is basic. Use the official KoSIT validator for full rules.");
+}
+function render(R){
+ var c={Pass:0,Warn:0,Fail:0};R.forEach(function(r){c[r[0]]++});
+ var col={Pass:"#5eead4",Warn:"#fbbf24",Fail:"#f87171"};
+ var h='<h2>Result: '+c.Fail+' fail, '+c.Warn+' warn, '+c.Pass+' pass</h2><table><tr><th>Status</th><th>Rule</th><th>Detail</th></tr>';
+ R.forEach(function(r){h+='<tr><td style="color:'+col[r[0]]+';font-weight:600">'+r[0]+'</td><td><code>'+esc(r[1])+'</code></td><td>'+esc(r[2])+'</td></tr>'});
+ h+='</table><p class="note" style="margin-top:14px">Pre-check only. A clean result here is not KoSIT or CEN Schematron certification.</p>';
+ $("out").innerHTML=h;return c}
+function go(){return render(run($("x").value,$("de").checked))}
+$("go").onclick=go;
+$("s1").onclick=function(){$("x").value=UBL;$("de").checked=true;go()};
+$("s2").onclick=function(){$("x").value=FPA;go()};
+$("f").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("x").value=r.result;go()};r.readAsText(f)};
+window.__einv={run:run};
+})();
+</script>
+</body>
+</html>
