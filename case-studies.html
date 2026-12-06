@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagship Engineering Case Studies | Tommaso De Rosa</title>
+<meta name="description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, a 6-tracker EU/US rail telemetry network, and a 4-app Atlassian Forge suite.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flagship Engineering Case Studies | Tommaso De Rosa">
+<meta property="og:description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, a 6-tracker EU/US rail telemetry network, and a 4-app Atlassian Forge suite.">
+<meta property="og:url" content="https://tedin7.github.io/case-studies.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flagship Engineering Case Studies">
+<meta name="twitter:description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, a 6-tracker EU/US rail telemetry network, and a 4-app Atlassian Forge suite.">
+<link rel="canonical" href="https://tedin7.github.io/case-studies.html">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac2)}code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1318;padding:1px 6px;border-radius:5px;font-size:.9em}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);z-index:5}
+header.top .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav a{margin-left:18px;color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--tx)}
+.hero{padding:72px 0 40px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--ac)}h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mu);font-size:18px;max-width:700px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{color:var(--mu);margin:6px 0}
+.tag{display:inline-block;font-size:12px;color:var(--ac);border:1px solid #1f4a45;border-radius:99px;padding:1px 9px;margin-right:6px}
+ul{padding-left:18px;color:var(--mu)}li{margin:3px 0}
+.price{font-size:30px;font-weight:700}
+.calc{display:grid;gap:20px;grid-template-columns:1fr 1fr}@media(max-width:760px){.calc{grid-template-columns:1fr}nav{display:none}}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+select,input[type=text]{width:100%;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row b{color:var(--tx)}.tot{font-size:26px;color:var(--ac)}
+.note{border-left:3px solid var(--warn);background:#1a1710;padding:12px 16px;border-radius:6px;color:#e8d9a8}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mu);font-weight:500}
+footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}.big{font-size:30px;color:var(--ac);font-weight:700;line-height:1.2}</style>
+</head>
+<body>
+<header class="top"><div class="w"><strong><a href="index.html" style="color:var(--tx);text-decoration:none">Tommaso De Rosa <span style="color:var(--mu);font-weight:400">/ engineering</span></a></strong>
+<nav><a href="index.html#tools">Free Tools</a><a href="case-studies.html">Case Studies</a><a href="advertise.html">Sponsor / Media Kit</a><a href="sow-preview.html">SOW</a></nav></div></header>
+<main class="w">
+<div class="hero"><h1>Flagship <span>case studies</span></h1>
+<p class="lead">Three shipped systems with verified numbers only. Where a result has a cost, it is stated next to the gain.</p></div>
+<section><span class="tag">Local LLM</span><h2>1. Ergo-1.0-Compact: a 2.2 TB model on one workstation</h2>
+<p class="lead">Compressing a frontier-scale MoE so it serves from a single GPU box with no disk streaming.</p>
+<div class="g">
+<div class="card"><h3>Size</h3><div class="big">10.68x</div><p>2,215.67 GB BF16 to 207.50 GB.</p></div>
+<div class="card"><h3>Throughput</h3><div class="big">21.05 tok/s</div><p>Lossless vs compact GGUF path, 46.8x over the 0.45 tok/s baseline.</p></div>
+<div class="card"><h3>Disk I/O</h3><div class="big">0.00 GiB</div><p>Steady-state disk reads during generation.</p></div>
+<div class="card"><h3>Hardware</h3><p>1x 96 GB RTX PRO 6000 Blackwell plus 176 GB RAM.</p></div>
+</div>
+<div class="note"><b>Honest quality cost:</b> 416 paired evaluations show -9.1 pp on HumanEval and -8.8 pp on Standard-364 versus the uncompressed model. Compact is a deployment trade-off, not a free lunch.</div>
+<p>Upstream work: <a href="https://github.com/ggml-org/llama.cpp/issues/33735" rel="noopener">ggml-org/llama.cpp#33735</a>, <a href="https://github.com/antirez/ds4/issues/1390" rel="noopener">antirez/ds4#1390</a>. Try the <a href="moe-calculator.html">MoE calculator</a>.</p></section>
+<section><span class="tag">Live telemetry</span><h2>2. Multi-country EU/US live rail telemetry network</h2>
+<p class="lead">Six live rail trackers covering IT, ES, DE, FR, PL and US, run as one small operation.</p>
+<div class="g">
+<div class="card"><h3>Trackers</h3><div class="big">6</div><p>Live trackers across 6 countries.</p></div>
+<div class="card"><h3>Pageviews</h3><div class="big">594,153</div><p>Verified GA4, trailing 27 days.</p></div>
+<div class="card"><h3>Sessions</h3><div class="big">243,519</div><p>Verified GA4, same 27 day window.</p></div>
+</div>
+<ul><li>Zero-downtime Docker swaps for releases.</li><li>Edge caching in front of live feeds.</li><li>Live delay-refund engine computing eligibility from real delays.</li></ul></section>
+<section><span class="tag">Atlassian Forge</span><h2>3. 4-app 100% Forge suite with EU remote compliance</h2>
+<p class="lead">Audit tooling built entirely on Forge, with no Connect modules ahead of the Jan 31, 2027 end of support.</p>
+<div class="g">
+<div class="card"><h3>Apps</h3><ul><li>jira-audit-exporter</li><li>confluence-audit-exporter</li><li>jsm-sla-audit-reporter</li><li>ForgeTest</li></ul></div>
+<div class="card"><h3>Privacy</h3><p>Stateless EU-resident download with AES-256-GCM, 24h TTL. GDPR DPA ready.</p></div>
+<div class="card"><h3>Fairness</h3><p>Tier 1 token-bucket fairness across tenants.</p></div>
+</div>
+<p>Check your own app with the <a href="forge-scanner.html">Forge scanner</a>.</p></section>
+<section><h2>Want this for your stack?</h2><p>Fixed-scope sprints with a written <a href="sow-preview.html">SOW</a>.</p>
+<a class="btn" href="mailto:info@treniamo.it?subject=Case%20study%20inquiry">Email info@treniamo.it</a> <a class="btn alt" href="index.html">Back to sprints</a></section>
+</main>
+<footer><div class="w">Contact: <a href="mailto:info@treniamo.it">info@treniamo.it</a>. No checkout on this site: I reply with a scope or invoice by email (SEPA / Wise).</div></footer>
+</body>
+</html>
