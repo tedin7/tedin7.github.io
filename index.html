@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>48h Engineering Sprints and Dev-Kits | Tommaso De Rosa</title>
-<meta name="description" content="Fixed-scope 48 hour engineering sprints (EU e-invoicing, Atlassian Forge, local LLM serving) and two tested dev-kits. 50% upfront, invoice by email.">
+<meta name="description" content="Fixed-scope 48 hour engineering sprints (EU e-invoicing, Atlassian Forge, local LLM serving) and 9 production dev-kits on Gumroad. Instant download or invoice by email.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="48h Engineering Sprints and Dev-Kits | Tommaso De Rosa">
-<meta property="og:description" content="Fixed-price 48 hour sprints: single-GPU MoE serving, Atlassian Forge audit apps, EU e-invoicing SDK, plus two tested dev-kits.">
+<meta property="og:description" content="Fixed-price 48 hour sprints: single-GPU MoE serving, Atlassian Forge audit apps, EU e-invoicing SDK, plus 9 production dev-kits on Gumroad.">
 <meta property="og:url" content="https://tedin7.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="48h Engineering Sprints and Dev-Kits">
-<meta name="twitter:description" content="Fixed-price 48 hour sprints and tested dev-kits. Invoice by email, no checkout.">
+<meta name="twitter:description" content="Fixed-price 48 hour sprints and 9 production dev-kits. Instant Gumroad download or invoice by email.">
 <link rel="canonical" href="https://tedin7.github.io/">
 <style>
 :root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
@@ -120,43 +120,37 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 </div>
 </section>
 
-<section id="production-kits">
-<h2>Ready-to-Ship Production Dev-Kits</h2>
-<p class="lead">Six verified, self-hosted engineering kits and SaaS modules. Delivered as a release ZIP after invoice (no automated checkout).</p>
-<div class="grid" style="margin-top:20px">
-<div class="card"><span class="tag">Cloudflare Worker + WAF</span><h3>CF Bot Shield + AI Scraper Edge Kit</h3><div class="price">$199</div>
-<ul><li>Gates AI scrapers with <code>402 Payment Required</code> and edge rate limits</li><li>Terraform WAF ruleset and HMAC-SHA256 partner bypass tokens</li><li>Search engine allowlist and static <code>/ads.txt</code> bypass</li></ul>
-<p><code>cf-bot-shield-kit-v1.0.0.zip</code></p><a class="btn kit" data-kit="CF Bot Shield + AI Scraper Edge Kit ($199)" data-key="CF_BOT_SHIELD" href="#">Request invoice</a></div>
-<div class="card"><span class="tag">Next.js App Router</span><h3>100k-Page pSEO Next.js Boilerplate</h3><div class="price">$249</div>
-<ul><li>Engineered for 100,000+ programmatic SEO pages with ISR caching</li><li>Zero-CLS AdSense slots with IAB TCF v2.2/v2.3 consent enforcement</li><li>XSS-safe Schema.org JSON-LD and batched IndexNow submission</li></ul>
-<p><code>pseo-nextjs-boilerplate-v1.0.0.zip</code></p><a class="btn kit" data-kit="100k-Page pSEO Next.js Boilerplate ($249)" data-key="PSEO_BOILERPLATE" href="#">Request invoice</a></div>
-<div class="card"><span class="tag">Python 3 CLI</span><h3>MCP Server Security Auditor</h3><div class="price">$149 <span style="font-size:15px;font-weight:500;color:var(--mu)">/ $1,000 Audit</span></div>
-<ul><li>Zero-dependency static analyzer for MCP manifests and Python/TS servers</li><li>10 security rules (<code>MCP001</code>-<code>MCP010</code>): tool poisoning, SSRF, shell injection</li><li>Optional $1,000 fixed-scope manual security audit and remediation PR</li></ul>
-<p><code>mcp-security-auditor-v1.0.0.zip</code></p><a class="btn kit" data-kit="MCP Server Security Auditor ($149 / $1,000 Audit)" data-key="MCP_AUDITOR" href="#">Request invoice</a></div>
-<div class="card"><span class="tag">Shadow-DOM SaaS Kit</span><h3>White-Label Train Departure Widget</h3><div class="price">$19-$79/mo</div>
-<ul><li>Single-snippet live departure board for hotels, airports, and portals</li><li>6 European locales (<code>it</code>, <code>en</code>, <code>de</code>, <code>fr</code>, <code>es</code>, <code>pl</code>) and <code>lobby-tv</code> 4K theme</li><li>Starter $19/mo, Business $49/mo, Enterprise/Airport $79/mo</li></ul>
-<p><code>white-label-train-widget-v1.0.0.zip</code></p><a class="btn kit" data-kit="White-Label Train Departure Widget ($19-$79/mo)" data-key="TRAIN_WIDGET" href="#">Request invoice</a></div>
-<div class="card"><span class="tag">OpenAI-Compatible Router</span><h3>Hybrid LLM Gateway + CI Eval</h3><div class="price">$149</div>
-<ul><li>Zero-dependency Python 3 hybrid router (<code>router.py</code>) with PII enforcement</li><li>Local GPU primary routing with cloud frontier fallback and circuit breaker</li><li>AI Agent CI evaluation gate (<code>ci_eval_runner.py</code>) and cost ledger</li></ul>
-<p><code>hybrid-llm-gateway-v1.0.0.zip</code></p><a class="btn kit" data-kit="Hybrid LLM Gateway + CI Eval ($149)" data-key="HYBRID_LLM_GATEWAY" href="#">Request invoice</a></div>
-<div class="card"><span class="tag">B2B Mobility DaaS</span><h3>Unified EU Rail Stream API</h3><div class="price">$29-$399/mo</div>
-<ul><li>Normalizes GTFS-RT JSON and SIRI-VM/ET XML into one <code>RailEvent</code> schema</li><li>EU Reg 2021/782 delay tiers and HMAC parametric claim webhook triggers</li><li>Starter $29/mo, Pro $149/mo, Enterprise $399/mo</li></ul>
-<p><code>eu-rail-stream-api-v1.0.0.zip</code></p><a class="btn kit" data-kit="Unified EU Rail Stream API ($29-$399/mo)" data-key="EU_RAIL_API" href="#">Request invoice</a></div>
-</div>
-</section>
-
 <section id="kits">
-<h2>Dev-Kits, ready now</h2>
-<p class="lead">Two zero-dependency Python kits, each with a passing test suite. Instant Gumroad download or zip after invoice.</p>
+<h2>Production Dev-Kits, live now</h2>
+<p class="lead">Nine verified, self-hosted engineering kits and SaaS modules. Instant Gumroad download or release ZIP after invoice.</p>
 <div class="grid" style="margin-top:20px">
-<div class="card"><span class="tag">20/20 pytest</span><h3>Cloud to Hetzner Bill-Cut Kit v1.0</h3><div class="price">EUR 39</div>
-<ul><li>Bill-cut calculator CLI (Markdown or JSON report)</li><li>Hardened cloud-init for Ubuntu 24.04</li><li>Docker Compose with Caddy 2 blue/green, PostgreSQL 16, Redis 7</li><li>Encrypted Postgres backup script, cutover verifier</li><li>Zero-downtime migration and rollback runbook</li></ul>
-<p><code>cloud-to-hetzner-kit-v1.0.zip</code></p><a class="btn kit" data-kit="Cloud to Hetzner Kit (EUR 39)" data-key="HETZNER_KIT" href="#">Request invoice</a></div>
-<div class="card"><span class="tag">31/31 pytest</span><h3>vLLM and SGLang Auto-Tuner Kit v1.0</h3><div class="price">EUR 49</div>
+<div class="card"><span class="tag">Live</span><span class="tag">20/20 pytest</span><h3>Cloud-to-Hetzner FinOps Migration Kit</h3><div class="price">EUR 39</div>
+<ul><li>Bill-cut calculator CLI (Markdown or JSON report)</li><li>Hardened cloud-init for Ubuntu 24.04</li><li>Docker Compose with Caddy 2 blue/green, PostgreSQL 16, Redis 7</li><li>Encrypted Postgres backup script and zero-downtime migration runbook</li></ul>
+<p><code>cloud-to-hetzner-kit-v1.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/cloud-to-hetzner-kit" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="Cloud-to-Hetzner FinOps Migration Kit (EUR 39)" data-key="HETZNER_KIT" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">31/31 pytest</span><h3>NIM / vLLM GPU Autotuner Kit</h3><div class="price">EUR 49</div>
 <ul><li>Hardware and workload aware launch config generator</li><li>SSE benchmark harness: TTFT, ITL, tok/s, error rate</li><li>SLO gates and noise-floor check before a config is accepted</li><li>Exports a winning profile with launch command</li></ul>
-<p><code>nim-vllm-autotuner-kit-v1.0.zip</code></p><a class="btn kit" data-kit="vLLM Auto-Tuner Kit (EUR 49)" data-key="AUTOTUNER_KIT" href="#">Request invoice</a></div>
-<div class="card" style="border-color:#1f4a45"><span class="tag">Bundle</span><h3>Both kits</h3><div class="price">EUR 79</div>
-<p>Save EUR 9 against buying separately.</p><a class="btn kit" data-kit="Both Dev-Kits bundle (EUR 79)" data-key="BUNDLE" href="#">Request invoice</a></div>
+<p><code>nim-vllm-autotuner-kit-v1.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/vllm-autotuner-kit" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="NIM / vLLM GPU Autotuner Kit (EUR 49)" data-key="AUTOTUNER_KIT" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">Cloudflare Worker + WAF</span><h3>Cloudflare Bot Shield + AI Scraper Edge Kit</h3><div class="price">EUR 149</div>
+<ul><li>Gates AI scrapers with <code>402 Payment Required</code> and edge rate limits</li><li>Terraform WAF ruleset and HMAC-SHA256 partner bypass tokens</li><li>Search engine allowlist and static <code>/ads.txt</code> bypass</li></ul>
+<p><code>cf-bot-shield-kit-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/cf-bot-shield-kit" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="Cloudflare Bot Shield + AI Scraper Edge Kit (EUR 149)" data-key="CF_BOT_SHIELD" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">Next.js App Router</span><h3>100k-Page Programmatic SEO Next.js Boilerplate</h3><div class="price">EUR 149</div>
+<ul><li>Engineered for 100,000+ programmatic SEO pages with ISR caching</li><li>Zero-CLS AdSense slots with IAB TCF v2.2/v2.3 consent enforcement</li><li>XSS-safe Schema.org JSON-LD and batched IndexNow submission</li></ul>
+<p><code>pseo-nextjs-boilerplate-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/pseo-nextjs-boilerplate" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="100k-Page Programmatic SEO Next.js Boilerplate (EUR 149)" data-key="PSEO_BOILERPLATE" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">Shadow-DOM Widget</span><h3>White-Label Live Train Departure Widget Kit</h3><div class="price">EUR 49</div>
+<ul><li>Single-snippet live departure board for hotels, airports, and portals</li><li>6 European locales (<code>it</code>, <code>en</code>, <code>de</code>, <code>fr</code>, <code>es</code>, <code>pl</code>) and <code>lobby-tv</code> 4K theme</li><li>Zero-dependency Shadow-DOM embed with configurable station feeds</li></ul>
+<p><code>white-label-train-widget-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/white-label-train-widget" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="White-Label Live Train Departure Widget Kit (EUR 49)" data-key="TRAIN_WIDGET" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">Multi-Agent CLI</span><h3>arvos-todo Lite: Multi-Agent Task Harness</h3><div class="price">EUR 39</div>
+<ul><li>Lightweight multi-agent task queue and file-lock coordinator</li><li>Budget guardrails and slot limits for parallel coding agents</li><li>Automated verify-command gates for Claude Code, Codex, and local LLMs</li></ul>
+<p><code>arvos-todo-lite-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/arvos-todo-lite" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="arvos-todo Lite: Multi-Agent Task Harness (EUR 39)" data-key="ARVOS_TODO_LITE" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">Python 3 CLI</span><h3>MCP Server Security &amp; Prompt-Injection Auditor</h3><div class="price">EUR 79</div>
+<ul><li>Zero-dependency static analyzer for MCP manifests and Python/TS servers</li><li>10 security rules (<code>MCP001</code>-<code>MCP010</code>): tool poisoning, SSRF, shell injection</li><li>CI-ready JSON/SARIF output for pre-merge security checks</li></ul>
+<p><code>mcp-security-auditor-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/mcp-security-auditor" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="MCP Server Security &amp; Prompt-Injection Auditor (EUR 79)" data-key="MCP_AUDITOR" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">B2B Mobility API</span><h3>Unified EU Rail Stream &amp; Parametric Claim API</h3><div class="price">EUR 79</div>
+<ul><li>Normalizes GTFS-RT JSON and SIRI-VM/ET XML into one <code>RailEvent</code> schema</li><li>EU Reg 2021/782 delay tiers and HMAC parametric claim webhook triggers</li><li>Self-hosted FastAPI service with Docker Compose setup</li></ul>
+<p><code>eu-rail-stream-api-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/eu-rail-stream-api" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="Unified EU Rail Stream &amp; Parametric Claim API (EUR 79)" data-key="EU_RAIL_API" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">OpenAI-Compatible Router</span><h3>Self-Hosted Hybrid LLM Gateway + CI Eval Runner</h3><div class="price">EUR 79</div>
+<ul><li>Zero-dependency Python 3 hybrid router (<code>router.py</code>) with PII enforcement</li><li>Local GPU primary routing with cloud frontier fallback and circuit breaker</li><li>AI Agent CI evaluation gate (<code>ci_eval_runner.py</code>) and cost ledger</li></ul>
+<p><code>hybrid-llm-gateway-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/hybrid-llm-gateway" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="Self-Hosted Hybrid LLM Gateway + CI Eval Runner (EUR 79)" data-key="HYBRID_LLM_GATEWAY" href="#">Request invoice</a></p></div>
 </div>
 <p class="note" style="margin-top:20px">Speedups depend on your GPU, model and workload. The auto-tuner measures them on your own setup instead of promising a number.</p>
 <p id="kitpay" class="hidden"></p>
@@ -185,13 +179,13 @@ const CONFIG = {
   KIT_LINKS: {
     HETZNER_KIT: "https://tommaso83.gumroad.com/l/cloud-to-hetzner-kit",
     AUTOTUNER_KIT: "https://tommaso83.gumroad.com/l/vllm-autotuner-kit",
-    BUNDLE: null,
-    CF_BOT_SHIELD: null,
-    PSEO_BOILERPLATE: null,
-    MCP_AUDITOR: null,
-    TRAIN_WIDGET: null,
-    HYBRID_LLM_GATEWAY: null,
-    EU_RAIL_API: null
+    CF_BOT_SHIELD: "https://tommaso83.gumroad.com/l/cf-bot-shield-kit",
+    PSEO_BOILERPLATE: "https://tommaso83.gumroad.com/l/pseo-nextjs-boilerplate",
+    TRAIN_WIDGET: "https://tommaso83.gumroad.com/l/white-label-train-widget",
+    ARVOS_TODO_LITE: "https://tommaso83.gumroad.com/l/arvos-todo-lite",
+    MCP_AUDITOR: "https://tommaso83.gumroad.com/l/mcp-security-auditor",
+    EU_RAIL_API: "https://tommaso83.gumroad.com/l/eu-rail-stream-api",
+    HYBRID_LLM_GATEWAY: "https://tommaso83.gumroad.com/l/hybrid-llm-gateway"
   }
 };
 const SPRINTS = {
@@ -235,8 +229,6 @@ calc();
 document.querySelectorAll(".kit").forEach(a=>{
   const body="Hello Tommaso,\n\nPlease send an invoice and the zip for: "+a.dataset.kit+".\n\nCompany / name: \nVAT ID (if EU business): \nPreferred payment: SEPA instant / Wise\n\nThanks";
   a.href="mailto:"+CONFIG.EMAIL+"?subject="+encodeURIComponent("Dev-Kit order: "+a.dataset.kit)+"&body="+encodeURIComponent(body);
-  const l=CONFIG.KIT_LINKS[a.dataset.key];
-  if(l){const b=document.createElement("a");b.className="btn alt";b.style.marginLeft="8px";b.href=l;b.rel="noopener";b.textContent="Pay now";a.after(b)}
 });
 </script>
 </body>
