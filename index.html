@@ -60,7 +60,7 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 
 <section id="sprints">
 <h2>Sprints</h2>
-<p class="lead">Each sprint has a written Mini-SOW, a fixed fee and a defined 48 hour deliverable list. Anything outside it is quoted separately.</p>
+<p class="lead">Each sprint has a written Mini-SOW, a fixed fee and a defined 48 to 72 hour deliverable list. Anything outside it is quoted separately.</p>
 <div class="grid" style="margin-top:20px">
 <div class="card"><span class="tag">Local LLM / MoE</span><h3>Single-GPU MoE Inference and Cost-Cut Sprints</h3>
 <p><b>$1,500</b>: 48h Audit and Benchmark Sprint (stack audit, tok/s at your real contexts, memory budget, ranked changes, 45 min readout).</p>
@@ -71,6 +71,9 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 <div class="card"><span class="tag">E-invoicing</span><h3>EU E-Invoice 2027 Drop-In Docker SDK</h3>
 <p><b>$1,200</b>: UBL 2.1/Peppol-EN16931 + FatturaPA Docker License and Setup.</p>
 <p><b>$1,900</b>: Source License + 48h Custom ERP/XRechnung/CII Integration.</p></div>
+<div class="card"><span class="tag">PostgreSQL / ClickHouse</span><h3>Bloat, Lock and Query Micro-Audit</h3>
+<p><b>$1,500</b>: 48h Read-Only Audit and Prioritized Fix Plan (pg_stat_statements, bloat, locks, autovacuum, EXPLAIN ANALYZE BUFFERS, ClickHouse parts and merges).</p>
+<p><b>$2,500</b>: 72h Audit + Tested Migration/Index PRs (reviewed by your team, you merge and deploy).</p></div>
 </div>
 </section>
 
@@ -152,7 +155,9 @@ const SPRINTS = {
   forge2:{name:"Forge Audit Suite: Full 3-App Audit Suite",fee:1900},
   forge3:{name:"ForgeTest + Xray/Zephyr 48h Migration",fee:1490},
   inv1:{name:"EU E-Invoice 2027 Docker SDK: UBL 2.1/Peppol-EN16931 + FatturaPA License & Setup",fee:1200},
-  inv2:{name:"EU E-Invoice 2027 SDK: Source License + 48h Custom ERP/XRechnung/CII Integration",fee:1900}
+  inv2:{name:"EU E-Invoice 2027 SDK: Source License + 48h Custom ERP/XRechnung/CII Integration",fee:1900},
+  pg1:{name:"PostgreSQL/ClickHouse 48h Read-Only Audit & Prioritized Fix Plan",fee:1500},
+  pg2:{name:"PostgreSQL/ClickHouse 72h Audit + Tested Migration/Index PRs",fee:2500}
 };
 const ADDONS = [];
 const $=id=>document.getElementById(id);
