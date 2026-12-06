@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>48h Engineering Sprints and Dev-Kits | Tommaso De Rosa</title>
-<meta name="description" content="Fixed-scope 48 hour engineering sprints (EU e-invoicing, Atlassian Forge, local LLM serving) and 9 production dev-kits on Gumroad. Instant download or invoice by email.">
+<meta name="description" content="Fixed-scope 48 hour engineering sprints (EU e-invoicing, Atlassian Forge, local LLM serving) and 10 production dev-kits on Gumroad. Instant download or invoice by email.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="48h Engineering Sprints and Dev-Kits | Tommaso De Rosa">
-<meta property="og:description" content="Fixed-price 48 hour sprints: single-GPU MoE serving, Atlassian Forge audit apps, EU e-invoicing SDK, plus 9 production dev-kits on Gumroad.">
+<meta property="og:description" content="Fixed-price 48 hour sprints: single-GPU MoE serving, Atlassian Forge audit apps, EU e-invoicing SDK, plus 10 production dev-kits on Gumroad.">
 <meta property="og:url" content="https://tedin7.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="48h Engineering Sprints and Dev-Kits">
-<meta name="twitter:description" content="Fixed-price 48 hour sprints and 9 production dev-kits. Instant Gumroad download or invoice by email.">
+<meta name="twitter:description" content="Fixed-price 48 hour sprints and 10 production dev-kits. Instant Gumroad download or invoice by email.">
 <link rel="canonical" href="https://tedin7.github.io/">
 <style>
 :root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
@@ -122,7 +122,7 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 
 <section id="kits">
 <h2>Production Dev-Kits, live now</h2>
-<p class="lead">Nine verified, self-hosted engineering kits and SaaS modules. Instant Gumroad download or release ZIP after invoice.</p>
+<p class="lead">Ten verified, self-hosted engineering kits and SaaS modules. Instant Gumroad download or release ZIP after invoice.</p>
 <div class="grid" style="margin-top:20px">
 <div class="card"><span class="tag">Live</span><span class="tag">20/20 pytest</span><h3>Cloud-to-Hetzner FinOps Migration Kit</h3><div class="price">EUR 39</div>
 <ul><li>Bill-cut calculator CLI (Markdown or JSON report)</li><li>Hardened cloud-init for Ubuntu 24.04</li><li>Docker Compose with Caddy 2 blue/green, PostgreSQL 16, Redis 7</li><li>Encrypted Postgres backup script and zero-downtime migration runbook</li></ul>
@@ -151,6 +151,9 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 <div class="card"><span class="tag">Live</span><span class="tag">OpenAI-Compatible Router</span><h3>Self-Hosted Hybrid LLM Gateway + CI Eval Runner</h3><div class="price">EUR 79</div>
 <ul><li>Zero-dependency Python 3 hybrid router (<code>router.py</code>) with PII enforcement</li><li>Local GPU primary routing with cloud frontier fallback and circuit breaker</li><li>AI Agent CI evaluation gate (<code>ci_eval_runner.py</code>) and cost ledger</li></ul>
 <p><code>hybrid-llm-gateway-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/hybrid-llm-gateway" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="Self-Hosted Hybrid LLM Gateway + CI Eval Runner (EUR 79)" data-key="HYBRID_LLM_GATEWAY" href="#">Request invoice</a></p></div>
+<div class="card"><span class="tag">Live</span><span class="tag">CSV + Parquet</span><h3>DatiItalia 2026 Comuni Dataset (CSV + Parquet)</h3><div class="price">EUR 79</div>
+<ul><li>7,901 active Italian municipalities (ANPR/ISTAT/Belfiore/CAP/Geo lat-lng) in UTF-8 CSV + Apache Parquet</li><li>CC-BY 4.0 / IODL 2.0 commercial ready, zero PII</li><li>14 verified columns + 100-row sample</li></ul>
+<p><code>datiitalia-comuni-bundle-v1.0.0.zip</code></p><p><a class="btn" href="https://tommaso83.gumroad.com/l/datiitalia-comuni-bundle" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a> <a class="btn alt kit" data-kit="DatiItalia 2026 Comuni Dataset (CSV + Parquet) (EUR 79)" data-key="DATIITALIA_COMUNI" href="#">Request invoice</a></p></div>
 </div>
 <p class="note" style="margin-top:20px">Speedups depend on your GPU, model and workload. The auto-tuner measures them on your own setup instead of promising a number.</p>
 <p id="kitpay" class="hidden"></p>
@@ -185,7 +188,8 @@ const CONFIG = {
     ARVOS_TODO_LITE: "https://tommaso83.gumroad.com/l/arvos-todo-lite",
     MCP_AUDITOR: "https://tommaso83.gumroad.com/l/mcp-security-auditor",
     EU_RAIL_API: "https://tommaso83.gumroad.com/l/eu-rail-stream-api",
-    HYBRID_LLM_GATEWAY: "https://tommaso83.gumroad.com/l/hybrid-llm-gateway"
+    HYBRID_LLM_GATEWAY: "https://tommaso83.gumroad.com/l/hybrid-llm-gateway",
+    DATIITALIA_COMUNI: "https://tommaso83.gumroad.com/l/datiitalia-comuni-bundle"
   }
 };
 const SPRINTS = {
