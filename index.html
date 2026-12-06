@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48h Engineering Sprints and Dev-Kits | Tommaso De Rosa</title>
+<meta name="description" content="Fixed-scope 48 hour engineering sprints (EU e-invoicing, Atlassian Forge, local LLM serving) and two tested dev-kits. 50% upfront, invoice by email.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="48h Engineering Sprints and Dev-Kits | Tommaso De Rosa">
+<meta property="og:description" content="Fixed-price 48 hour sprints: single-GPU MoE serving, Atlassian Forge audit apps, EU e-invoicing SDK, plus two tested dev-kits.">
+<meta property="og:url" content="https://tedin7.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="48h Engineering Sprints and Dev-Kits">
+<meta name="twitter:description" content="Fixed-price 48 hour sprints and tested dev-kits. Invoice by email, no checkout.">
+<link rel="canonical" href="https://tedin7.github.io/">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac2)}code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1318;padding:1px 6px;border-radius:5px;font-size:.9em}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);z-index:5}
+header.top .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav a{margin-left:18px;color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--tx)}
+.hero{padding:72px 0 40px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--ac)}h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mu);font-size:18px;max-width:700px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{color:var(--mu);margin:6px 0}
+.tag{display:inline-block;font-size:12px;color:var(--ac);border:1px solid #1f4a45;border-radius:99px;padding:1px 9px;margin-right:6px}
+ul{padding-left:18px;color:var(--mu)}li{margin:3px 0}
+.price{font-size:30px;font-weight:700}
+.calc{display:grid;gap:20px;grid-template-columns:1fr 1fr}@media(max-width:760px){.calc{grid-template-columns:1fr}nav{display:none}}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+select,input[type=text]{width:100%;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row b{color:var(--tx)}.tot{font-size:26px;color:var(--ac)}
+.note{border-left:3px solid var(--warn);background:#1a1710;padding:12px 16px;border-radius:6px;color:#e8d9a8}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mu);font-weight:500}
+footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><strong>Tommaso De Rosa <span style="color:var(--mu);font-weight:400">/ engineering</span></strong>
+<nav><a href="#sprints">Sprints</a><a href="#calc">Calculator</a><a href="#proof">Proof</a><a href="#kits">Dev-Kits</a><a href="#terms">Terms</a></nav></div></header>
+
+<main class="w">
+<div class="hero">
+<span class="tag">Fixed scope</span><span class="tag">48h delivery</span><span class="tag">EU invoicing</span>
+<h1>Ship the boring, high-stakes thing in <span>48 hours</span>.</h1>
+<p class="lead">Fixed-scope engineering sprints for e-invoicing pipelines, Atlassian Forge migrations, and local LLM serving. Written scope first, 50% upfront, working code and handover notes at the end.</p>
+<p><a class="btn" href="#calc">Scope and price a sprint</a> <a class="btn alt" href="sow-preview.html">See the 1-page Mini-SOW</a></p>
+</div>
+
+<section id="sprints">
+<h2>Sprints</h2>
+<p class="lead">Each sprint has a written Mini-SOW, a fixed fee and a defined 48 hour deliverable list. Anything outside it is quoted separately.</p>
+<div class="grid" style="margin-top:20px">
+<div class="card"><span class="tag">Local LLM / MoE</span><h3>Single-GPU MoE Inference and Cost-Cut Sprints</h3>
+<p><b>$1,500</b>: 48h Audit and Benchmark Sprint (stack audit, tok/s at your real contexts, memory budget, ranked changes, 45 min readout).</p>
+<p><b>$2,500</b>: Custom Quant/Offload + Production Deploy Sprint (custom quant mix, expert cache tuning, reproducible deploy, before/after report, 14 days async support).</p></div>
+<div class="card"><span class="tag">Atlassian Forge</span><h3>Forge Audit Suite, Private Install</h3>
+<p>Connect reaches end of support on <b>Jan 31, 2027</b>. Forge-native apps, delivered by Private Installation Link, flat price, no per-seat fees.</p>
+<p><b>$1,200</b>: Single-App Private Install + 12m Partner License.<br><b>$1,900</b>: Full 3-App Audit Suite.<br><b>$1,490</b>: ForgeTest + Xray/Zephyr 48h Migration.</p></div>
+<div class="card"><span class="tag">E-invoicing</span><h3>EU E-Invoice 2027 Drop-In Docker SDK</h3>
+<p><b>$1,200</b>: UBL 2.1/Peppol-EN16931 + FatturaPA Docker License and Setup.</p>
+<p><b>$1,900</b>: Source License + 48h Custom ERP/XRechnung/CII Integration.</p></div>
+</div>
+</section>
+
+<section id="calc">
+<h2>Sprint scope and cost calculator</h2>
+<p class="lead">Pick a sprint and add-ons. The total, the 50% upfront amount and the email request update live.</p>
+<div class="calc card" style="margin-top:20px">
+<div>
+<label for="sprint">Sprint</label><select id="sprint"></select>
+<label for="co">Company name</label><input type="text" id="co" placeholder="Your company">
+<label for="cur">Currency</label><select id="cur"><option>USD</option><option>EUR</option></select>
+</div>
+<div>
+<div id="out"></div>
+<p style="margin-top:16px"><a class="btn" id="mail" href="#">Request invoice by email</a> <a class="btn alt" id="sowlink" href="sow-preview.html">Open Mini-SOW</a></p>
+<p id="pay" class="hidden"></p>
+<p style="color:var(--mu);font-size:13px">No payment is taken on this page. I reply with a Mini-SOW and an invoice for the upfront half.</p>
+</div></div>
+</section>
+
+<section id="proof">
+<h2>Verifiable work</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Upstream contributions</h3><ul>
+<li><a href="https://github.com/ggml-org/llama.cpp/pull/33735" rel="noopener">ggml-org/llama.cpp#33735</a></li>
+<li><a href="https://github.com/antirez/ds4/pull/1390" rel="noopener">antirez/ds4#1390</a></li></ul>
+<p>Open the links and judge the code yourself.</p></div>
+<div class="card"><h3>Ergo 1.0 Compact (GGUF)</h3>
+<p><a href="https://huggingface.co/Tomd7/Ergo-1.0-Compact-GGUF" rel="noopener">Tomd7/Ergo-1.0-Compact-GGUF</a>, with evaluation code in <a href="https://github.com/tedin7/ergo-compact-lab" rel="noopener">tedin7/ergo-compact-lab</a>.</p>
+<table><tr><th>Benchmark vs BF16</th><th>Delta</th></tr><tr><td>HumanEval</td><td>-9.1 pp</td></tr><tr><td>Standard-364</td><td>-8.8 pp</td></tr></table>
+<p>The quantized model is measurably worse than BF16. It is a size and speed trade-off, not a free lunch.</p></div>
+<div class="card"><h3>Microfactory</h3><p><a href="https://github.com/tedin7/microfactory" rel="noopener">tedin7/microfactory</a>: UBL 2.1 / Peppol EN 16931 and FatturaPA parser, FastAPI, Docker, VIES check.</p></div>
+</div>
+</section>
+
+<section id="kits">
+<h2>Dev-Kits, ready now</h2>
+<p class="lead">Two zero-dependency Python kits, each with a passing test suite. Delivered as a zip after invoice.</p>
+<div class="grid" style="margin-top:20px">
+<div class="card"><span class="tag">20/20 pytest</span><h3>Cloud to Hetzner Bill-Cut Kit v1.0</h3><div class="price">$49</div>
+<ul><li>Bill-cut calculator CLI (Markdown or JSON report)</li><li>Hardened cloud-init for Ubuntu 24.04</li><li>Docker Compose with Caddy 2 blue/green, PostgreSQL 16, Redis 7</li><li>Encrypted Postgres backup script, cutover verifier</li><li>Zero-downtime migration and rollback runbook</li></ul>
+<p><code>cloud-to-hetzner-kit-v1.0.zip</code></p><a class="btn kit" data-kit="Cloud to Hetzner Kit ($49)" data-key="HETZNER_KIT" href="#">Request invoice</a></div>
+<div class="card"><span class="tag">31/31 pytest</span><h3>vLLM and SGLang Auto-Tuner Kit v1.0</h3><div class="price">$79</div>
+<ul><li>Hardware and workload aware launch config generator</li><li>SSE benchmark harness: TTFT, ITL, tok/s, error rate</li><li>SLO gates and noise-floor check before a config is accepted</li><li>Exports a winning profile with launch command</li></ul>
+<p><code>nim-vllm-autotuner-kit-v1.0.zip</code></p><a class="btn kit" data-kit="vLLM Auto-Tuner Kit ($79)" data-key="AUTOTUNER_KIT" href="#">Request invoice</a></div>
+<div class="card" style="border-color:#1f4a45"><span class="tag">Bundle</span><h3>Both kits</h3><div class="price">$99</div>
+<p>Save $29 against buying separately.</p><a class="btn kit" data-kit="Both Dev-Kits bundle ($99)" data-key="BUNDLE" href="#">Request invoice</a></div>
+</div>
+<p class="note" style="margin-top:20px">Speedups depend on your GPU, model and workload. The auto-tuner measures them on your own setup instead of promising a number.</p>
+<p id="kitpay" class="hidden"></p>
+</section>
+
+<section id="terms">
+<h2>Terms</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Payment</h3><ul><li>50% upfront, 50% on delivery</li><li>Instant SEPA transfer or Wise</li><li>Kickoff starts when the upfront payment lands</li></ul></div>
+<div class="card"><h3>EU VAT</h3><ul><li>Italian Partita IVA holder</li><li>EU businesses with a valid VAT ID (checked on VIES): reverse charge, no VAT on the invoice</li><li>Send your VAT ID with the request</li></ul></div>
+<div class="card"><h3>Scope</h3><ul><li>Written Mini-SOW before any payment</li><li>Fixed fee, defined deliverables</li><li>Changes are quoted separately</li></ul></div>
+</div>
+</section>
+</main>
+<footer><div class="w">Contact: <a href="mailto:tommasoderosa94@gmail.com">tommasoderosa94@gmail.com</a>. Prices in this page are offer prices; the signed Mini-SOW is binding.</div></footer>
+
+<script>
+/* ===== CONFIG: paste real links here (3 lines). Leave null to hide. ===== */
+const CONFIG = {
+  EMAIL: "tommasoderosa94@gmail.com",
+  PAYMENT_LINKS: {
+    STRIPE: null,   // line 1: Stripe Payment Link, e.g. "https://buy.stripe.com/xxxx"
+    WISE: null,     // line 2: Wise payment request link
+    CAL: null       // line 3: Cal.com booking link
+  },
+  KIT_LINKS: { HETZNER_KIT: null, AUTOTUNER_KIT: null, BUNDLE: null }
+};
+const SPRINTS = {
+  moe1:{name:"Single-GPU MoE Audit & Benchmark Sprint",fee:1500},
+  moe2:{name:"Single-GPU MoE Custom Quant/Offload + Production Deploy Sprint",fee:2500},
+  forge1:{name:"Forge Audit Suite: Single-App Private Install + 12m Partner License",fee:1200},
+  forge2:{name:"Forge Audit Suite: Full 3-App Audit Suite",fee:1900},
+  forge3:{name:"ForgeTest + Xray/Zephyr 48h Migration",fee:1490},
+  inv1:{name:"EU E-Invoice 2027 Docker SDK: UBL 2.1/Peppol-EN16931 + FatturaPA License & Setup",fee:1200},
+  inv2:{name:"EU E-Invoice 2027 SDK: Source License + 48h Custom ERP/XRechnung/CII Integration",fee:1900}
+};
+const ADDONS = [];
+const $=id=>document.getElementById(id);
+const sp=$("sprint"),co=$("co"),cur=$("cur");
+Object.keys(SPRINTS).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=SPRINTS[k].name+" ($"+SPRINTS[k].fee.toLocaleString("en-US")+")";sp.appendChild(o)});
+ADDONS.forEach(a=>{const d=document.createElement("div");d.innerHTML='<label style="display:flex;gap:8px;margin:6px 0;color:var(--tx)"><input type="checkbox" value="'+a.id+'"> '+a.label+' (+$'+a.fee+')</label>';$("addons").appendChild(d)});
+function money(n){return (cur.value==="EUR"?"EUR ":"USD ")+n.toLocaleString("en-US")}
+function calc(){
+  const s=SPRINTS[sp.value];let total=s.fee;const picked=[];
+  document.querySelectorAll("#addons input:checked").forEach(c=>{const a=ADDONS.find(x=>x.id===c.value);total+=a.fee;picked.push(a.label)});
+  const up=Math.round(total/2);
+  $("out").innerHTML='<div class="row"><span>Sprint</span><b>'+s.name+'</b></div><div class="row"><span>Package</span><b>Fixed scope</b></div><div class="row"><span>Upfront (50%)</span><b>'+money(up)+'</b></div><div class="row"><span>On delivery (50%)</span><b>'+money(total-up)+'</b></div><div class="row"><span>Total fixed fee</span><span class="tot">'+money(total)+'</span></div>';
+  const body="Hello Tommaso,\n\nPlease send the Mini-SOW and an invoice for the upfront 50%.\n\nSprint: "+s.name+"\n"+"\nAdd-ons: "+(picked.join(", ")||"none")+"\nTotal: "+money(total)+"\nUpfront: "+money(up)+"\nCompany: "+(co.value||"(to fill)")+"\nVAT ID (for reverse charge): \nPreferred payment: SEPA instant / Wise\n\nThanks";
+  $("mail").href="mailto:"+CONFIG.EMAIL+"?subject="+encodeURIComponent("Sprint kickoff request: "+s.name)+"&body="+encodeURIComponent(body);
+  $("sowlink").href="sow-preview.html?sprint="+sp.value+"";
+}
+[sp,co,cur].forEach(e=>e.addEventListener("input",calc));
+calc();
+/* Optional payment slots, shown only when a real URL is set */
+(function(){
+  const P=CONFIG.PAYMENT_LINKS,names={STRIPE:"Pay upfront with Stripe",WISE:"Pay with Wise",CAL:"Book a kickoff call"},box=$("pay");let h="";
+  Object.keys(P).forEach(k=>{if(P[k])h+='<a class="btn alt" style="margin-right:8px" href="'+P[k]+'" rel="noopener">'+names[k]+'</a>'});
+  if(h){box.innerHTML=h;box.classList.remove("hidden")}
+})();
+document.querySelectorAll(".kit").forEach(a=>{
+  const body="Hello Tommaso,\n\nPlease send an invoice and the zip for: "+a.dataset.kit+".\n\nCompany / name: \nVAT ID (if EU business): \nPreferred payment: SEPA instant / Wise\n\nThanks";
+  a.href="mailto:"+CONFIG.EMAIL+"?subject="+encodeURIComponent("Dev-Kit order: "+a.dataset.kit)+"&body="+encodeURIComponent(body);
+  const l=CONFIG.KIT_LINKS[a.dataset.key];
+  if(l){const b=document.createElement("a");b.className="btn alt";b.style.marginLeft="8px";b.href=l;b.rel="noopener";b.textContent="Pay now";a.after(b)}
+});
+</script>
+</body>
+</html>

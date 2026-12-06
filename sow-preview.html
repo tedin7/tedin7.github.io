@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-SOW | 48h Engineering Sprint</title>
+<style>
+body{font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111;background:#eef0f3;margin:0}
+.bar{max-width:800px;margin:16px auto;display:flex;gap:10px;align-items:center;padding:0 12px;flex-wrap:wrap}
+select,button{padding:9px 12px;font-size:14px;border-radius:7px;border:1px solid #bbb;background:#fff}
+button{background:#0f766e;color:#fff;border-color:#0f766e;cursor:pointer}
+.page{max-width:800px;margin:0 auto 30px;background:#fff;padding:36px 42px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#0f766e;margin:18px 0 6px;border-bottom:1px solid #ddd;padding-bottom:3px}
+table{width:100%;border-collapse:collapse}td{padding:5px 6px;border-bottom:1px solid #eee;vertical-align:top}td:first-child{width:34%;color:#555}
+ul{margin:4px 0;padding-left:18px}.sig{display:flex;gap:40px;margin-top:26px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:12px;color:#555}
+@media print{body{background:#fff}.bar{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}@page{margin:16mm}}
+</style>
+</head>
+<body>
+<div class="bar"><label for="s">Sprint:</label><select id="s"></select>
+
+<button onclick="window.print()">Print / Save as PDF</button><a href="index.html">Back</a></div>
+<div class="page">
+<h1>Mini Statement of Work</h1>
+<div style="color:#555">Fixed-scope 48 hour engineering sprint. Date: <span id="date"></span></div>
+<h2>Parties</h2>
+<table><tr><td>Supplier</td><td>Tommaso De Rosa, Italian Partita IVA holder, tommasoderosa94@gmail.com</td></tr>
+<tr><td>Client</td><td>______________________ (VAT ID: ______________)</td></tr></table>
+<h2>Sprint</h2>
+<table><tr><td>Name</td><td id="name"></td></tr><tr><td>Scope</td><td id="scope"></td></tr></table>
+<h2>48h deliverables</h2><ul id="deliv"></ul>
+<h2>Out of scope</h2><p id="oos"></p>
+<h2>Fee and payment</h2>
+<table><tr><td>Fixed fee</td><td id="fee"></td></tr><tr><td>Upfront (50%)</td><td id="up"></td></tr><tr><td>On delivery (50%)</td><td id="rest"></td></tr>
+<tr><td>Payment method</td><td>Instant SEPA transfer or Wise. Kickoff starts when the upfront payment is received.</td></tr>
+<tr><td>VAT</td><td>EU business clients with a valid VAT ID verified on VIES: reverse charge, no VAT charged. Italian clients: VAT per Italian law.</td></tr></table>
+<h2>Terms</h2>
+<ul><li>The 48 hour clock starts at kickoff, once access and inputs listed above are provided.</li><li>Changes outside the scope are quoted separately in writing.</li><li>Client owns the delivered code on final payment. Pre-existing open source components keep their licenses.</li><li>No guarantee of specific model quality or throughput numbers; results are measured and reported honestly.</li></ul>
+<div class="sig"><div>Supplier signature and date</div><div>Client signature and date</div></div>
+</div>
+<script>
+const D={
+moe1:{name:"Single-GPU MoE Audit & Benchmark Sprint",fee:1500,scope:"Audit and benchmark a single-GPU serving setup for an open-weight MoE model (vLLM, llama.cpp or other) on client hardware or a matched rig, with a ranked list of changes.",deliv:["Audit of the current serving stack, model, GPU/RAM/PCIe layout", "Benchmark: decode and prefill tok/s at real context lengths and batch sizes", "Memory budget: VRAM vs host RAM, expert cache sizing, offload options", "Paired-eval quality check plan against the client baseline", "Written report with ranked changes, expected gains, risks, and a 45 min readout call"],oos:"Model training, fine-tuning, production SLAs, 24/7 operations."},
+moe2:{name:"Single-GPU MoE Custom Quant/Offload + Production Deploy Sprint",fee:2500,scope:"Custom quant mix and/or expert pruning, tuned offload and expert-cache configuration, and a reproducible production deploy for the client model and target hardware. Scoped after the Audit Sprint or directly.",deliv:["Custom quant mix and/or expert pruning for the model and target hardware", "Offload and expert-cache configuration (pinned host cache, prefetch) tuned to the workload", "Production deploy: reproducible launch scripts or container, health checks, runbook", "Before/after benchmark and paired quality report with honest deltas", "14 days of async support for the delivered setup"],oos:"Model training, BF16 parity guarantees, 24/7 operations."},
+forge1:{name:"Forge Audit Suite: Single-App Private Install + 12m Partner License",fee:1200,scope:"Private Forge install of one app (Jira Audit Exporter, Confluence Audit Exporter or JSM SLA Audit Reporter) on one client site via Forge Private Installation Link, with a 12 month partner license.",deliv:["One app of your choice, private install on one client site", "12 month partner license", "30 min onboarding call", "Private Installation Link and onboarding within 48h of upfront payment"],oos:"Marketplace listing, custom app features, additional client sites."},
+forge2:{name:"Forge Audit Suite: Full 3-App Audit Suite",fee:1900,scope:"Jira Audit Exporter, Confluence Audit Exporter and JSM SLA Audit Reporter privately installed on one client site via Forge Private Installation Link, 12 month partner license.",deliv:["All 3 apps privately installed on one client site", "12 month partner license", "White-label branding option", "Onboarding call", "Private Installation Link and onboarding within 48h of upfront payment"],oos:"Marketplace listing, custom app features, additional client sites."},
+forge3:{name:"ForgeTest + Xray/Zephyr 48h Migration",fee:1490,scope:"ForgeTest (Forge-native test management, jira-test-management) private install with Xray/Zephyr test case migration, scoped on a sample first.",deliv:["ForgeTest private install on one client site", "Xray/Zephyr test case migration (typical suites, 48h)", "JUnit/Cucumber/Playwright ingestion setup", "12 month license"],oos:"Migration of non-test-management data, Marketplace listing, additional client sites."},
+inv1:{name:"EU E-Invoice 2027 Docker SDK: UBL 2.1/Peppol-EN16931 + FatturaPA License & Setup",fee:1200,scope:"Source license for the e-invoice parser service stack (UBL 2.1 / Peppol BIS EN 16931 and FatturaPA to JSON), docker compose bring-up on the client host or VPC.",deliv:["Source license for the parser service stack", "Docker compose bring-up on client host or VPC, UBL 2.1 and FatturaPA to JSON endpoint running", "One handover call", "README"],oos:"Custom mapping, legal compliance certification, hosting/SLA, Peppol access point or PDP services."},
+inv2:{name:"EU E-Invoice 2027 SDK: Source License + 48h Custom ERP/XRechnung/CII Integration",fee:1900,scope:"Everything in the Docker License & Setup package plus one agreed deliverable inside 48h of upfront payment and 3 to 5 sample files, such as XRechnung/CII or Factur-X mapping and a signed webhook into one named ERP endpoint.",deliv:["Everything in the $1,200 package", "One agreed integration deliverable (e.g. XRechnung/CII to the same JSON schema, signed webhook into one ERP endpoint)", "Tests on client sample files", "Scope fixed in writing before start"],oos:"KSeF, official Schematron, Peppol AP, legal compliance certification, more than one ERP target."}
+};
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i),s=$("s");
+Object.keys(D).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=D[k].name;s.appendChild(o)});
+if(D[q.get("sprint")])s.value=q.get("sprint");
+function f(n){return "USD "+n.toLocaleString("en-US")}
+function r(){const d=D[s.value];let fee=d.fee;
+$("name").textContent=d.name;$("scope").textContent=d.scope;
+const items=d.deliv.slice();
+$("deliv").innerHTML=items.map(i=>"<li>"+i+"</li>").join("");$("oos").textContent=d.oos;
+$("fee").textContent=f(fee);const up=Math.round(fee/2);$("up").textContent=f(up);$("rest").textContent=f(fee-up)}
+s.onchange=r;r();$("date").textContent=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
