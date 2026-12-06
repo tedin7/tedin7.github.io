@@ -76,6 +76,9 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 <div class="card"><span class="tag">PostgreSQL / ClickHouse</span><h3>Bloat, Lock and Query Micro-Audit</h3>
 <p><b>$1,500</b>: 48h Read-Only Audit and Prioritized Fix Plan (pg_stat_statements, bloat, locks, autovacuum, EXPLAIN ANALYZE BUFFERS, ClickHouse parts and merges).</p>
 <p><b>$2,500</b>: 72h Audit + Tested Migration/Index PRs (reviewed by your team, you merge and deploy).</p></div>
+<div class="card"><span class="tag">Production Incidents</span><h3>48h Production Crisis Rescue</h3>
+<p><b>$1,500</b>: 24-48h Root-Cause Triage and Hotfix PR (Next.js SSR/TTFB/memory leaks, Cloudflare 520/524/WAF/Tunnel outages, PostgreSQL deadlocks and pool exhaustion, FastAPI/vLLM OOMs).</p>
+<p><b>$2,500</b>: 48h Full Rescue + Load/Regression Hardening (fix, load test, regression tests, runbook).</p></div>
 </div>
 </section>
 
@@ -159,7 +162,9 @@ const SPRINTS = {
   inv1:{name:"EU E-Invoice 2027 Docker SDK: UBL 2.1/Peppol-EN16931 + FatturaPA License & Setup",fee:1200},
   inv2:{name:"EU E-Invoice 2027 SDK: Source License + 48h Custom ERP/XRechnung/CII Integration",fee:1900},
   pg1:{name:"PostgreSQL/ClickHouse 48h Read-Only Audit & Prioritized Fix Plan",fee:1500},
-  pg2:{name:"PostgreSQL/ClickHouse 72h Audit + Tested Migration/Index PRs",fee:2500}
+  pg2:{name:"PostgreSQL/ClickHouse 72h Audit + Tested Migration/Index PRs",fee:2500},
+  cr1:{name:"48h Production Crisis Rescue: Root-Cause Triage & Hotfix PR",fee:1500},
+  cr2:{name:"48h Production Crisis Rescue: Full Rescue + Load/Regression Hardening",fee:2500}
 };
 const ADDONS = [];
 const $=id=>document.getElementById(id);
