@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified 5-Country EU Rail Delay API &amp; CSV Dataset (IT, DE, FR, PL, NL) | Tommaso De Rosa</title>
+<meta name="description" content="350M+ real EU rail delay observations normalized into one schema across Italy, Germany, France, Poland, and the Netherlands. Download a free 1,000-row live CSV sample or book API access.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unified 5-Country EU Rail Delay API &amp; CSV Dataset">
+<meta property="og:description" content="350M+ real EU rail observations across IT, DE, FR, PL, and NL. One normalized schema, zero scraper maintenance. Free 1,000-row live CSV sample.">
+<meta property="og:url" content="https://tedin7.github.io/rail-data.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Unified 5-Country EU Rail Delay API &amp; CSV Dataset">
+<meta name="twitter:description" content="350M+ real EU rail observations across IT, DE, FR, PL, and NL. Free 1,000-row live CSV sample.">
+<link rel="canonical" href="https://tedin7.github.io/rail-data.html">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac2)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1318;border-radius:6px;font-size:.86em;color:var(--tx)}
+code{padding:2px 6px}
+pre{padding:16px;overflow-x:auto;border:1px solid var(--line);margin:14px 0;line-height:1.5}
+.w{max-width:1060px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);z-index:10}
+header.top .w{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+nav{display:flex;align-items:center;gap:18px}
+nav a{color:var(--mu);text-decoration:none;font-size:14px;white-space:nowrap}
+nav a:hover,nav a.active{color:var(--tx)}
+@media(max-width:760px){nav{display:none}}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(28px,4.8vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--ac)}
+h2{font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+h3{margin:0 0 6px;font-size:18px}
+.lead{color:var(--mu);font-size:18px;max-width:780px;margin:0 0 22px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px;text-align:center}
+.btn:hover{opacity:.92}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.alt:hover{border-color:var(--ac)}
+.btn.sm{padding:9px 14px;font-size:14px;width:100%;margin-top:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.card.featured{border-color:#235c55;background:linear-gradient(180deg,#131d1e 0%,#13171c 100%)}
+.card p{color:var(--mu);margin:6px 0}
+.big{font-size:28px;color:var(--ac);font-weight:700;line-height:1.2;margin:6px 0}
+.tag{display:inline-block;font-size:12px;color:var(--ac);border:1px solid #1f4a45;border-radius:99px;padding:2px 10px;margin-bottom:8px;width:fit-content}
+.tag.warn{color:var(--warn);border-color:#574315;background:#1a1710}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mu);font-weight:600;background:#0f1318}
+tr:last-child td{border-bottom:0}
+.status-ok{color:var(--ac);font-weight:600}
+.status-late{color:var(--warn);font-weight:600}
+ul{padding-left:18px;color:var(--mu);margin:10px 0}
+li{margin:5px 0}
+.pay-strip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:20px}
+footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <strong><a href="index.html" style="color:var(--tx);text-decoration:none">Tommaso De Rosa <span style="color:var(--mu);font-weight:400">/ engineering</span></a></strong>
+    <nav>
+      <a href="index.html#tools">Free Tools</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="advertise.html">Sponsor / Media Kit</a>
+      <a href="rail-data.html" class="active">EU Rail Data</a>
+      <a href="sow-preview.html">SOW</a>
+    </nav>
+  </div>
+</header>
+
+<main class="w">
+  <div class="hero">
+    <span class="tag">Production Data Feed</span>
+    <h1>Unified 5-Country <span>EU Rail Delay</span> API &amp; CSV Archive</h1>
+    <p class="lead">350M+ real rail observations across Italy, Germany, France, Poland, and the Netherlands normalized into one schema. Eliminate fragmented DB, SNCF, Trenitalia, PKP, and NS scraper maintenance.</p>
+    <div class="cta-row">
+      <a class="btn" href="assets/eu-rail-punctuality-sample-202612.csv" download>Download Free 1,000-Row Live CSV Sample</a>
+      <a class="btn alt" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order">Order API Key or CSV ($49+)</a>
+      <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" rel="noopener">Book 15-Min Data Call</a>
+    </div>
+  </div>
+
+  <section id="coverage">
+    <h2>5-Country Live Coverage (350M+ Rows Stored)</h2>
+    <p class="lead" style="font-size:16px">Backed by live production ClickHouse and PostgreSQL pipelines powering <code>treniamo.it</code>, <code>zuglive.de</code>, <code>trainendirect.fr</code>, <code>mapapociagow.pl</code>, and <code>waaristmijntrein.nl</code>.</p>
+    <div class="g">
+      <div class="card">
+        <span class="tag">Poland (PL)</span>
+        <h3>187.9M+ Rows</h3>
+        <p>PKP Intercity, Polregio, Koleje Mazowieckie, Arriva RP, WKD via <code>mapapociagow.pl</code>.</p>
+      </div>
+      <div class="card">
+        <span class="tag">France (FR)</span>
+        <h3>114.8M+ Rows</h3>
+        <p>SNCF TGV, TER, Intercites, RER, Transilien via <code>trainendirect.fr</code>.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Germany (DE)</span>
+        <h3>54.4M+ Rows</h3>
+        <p>DB Fernverkehr (ICE/IC/EC), DB Regio, S-Bahn via <code>zuglive.de</code>.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Italy (IT)</span>
+        <h3>10GB+ Partitioned</h3>
+        <p>Trenitalia (Frecciarossa, Intercity, Regionale), Italo NTV, Trenord via <code>treniamo.it</code>.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Netherlands (NL)</span>
+        <h3>2.6M+ Events</h3>
+        <p>NS Intercity, Sprinter, Arriva, Eurostar via <code>waaristmijntrein.nl</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="schema">
+    <h2>One Unified Schema Across All 5 Countries</h2>
+    <p class="lead" style="font-size:16px">Every CSV row and JSON response maps country-specific feeds into identical UTC timestamps, integer <code>delay_minutes</code>, and normalized status values (<code>on_time</code>, <code>delayed</code>, <code>cancelled</code>).</p>
+
+    <h3>Live 5-Row Preview (Captured 2026-12-08 UTC)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>country</th>
+            <th>operator</th>
+            <th>train_id</th>
+            <th>origin</th>
+            <th>destination</th>
+            <th>scheduled_dep_utc</th>
+            <th>delay_minutes</th>
+            <th>status_normalized</th>
+            <th>observed_at_utc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>IT</td>
+            <td>Italo NTV</td>
+            <td><code>AV 8111</code></td>
+            <td>MILANO CENTRALE</td>
+            <td>REGGIO DI CALABRIA CENTRALE</td>
+            <td>2026-12-08T05:40:00Z</td>
+            <td>6</td>
+            <td class="status-late">delayed</td>
+            <td>2026-12-08T09:30:45Z</td>
+          </tr>
+          <tr>
+            <td>DE</td>
+            <td>DB Fernverkehr</td>
+            <td><code>ICE 2090</code></td>
+            <td>Munchen Hbf</td>
+            <td>Frankfurt (Main) Hauptbahnhof</td>
+            <td>2026-12-08T06:47:00Z</td>
+            <td>0</td>
+            <td class="status-ok">on_time</td>
+            <td>2026-12-08T09:45:44Z</td>
+          </tr>
+          <tr>
+            <td>FR</td>
+            <td>SNCF RER</td>
+            <td><code>RER OKLA42</code></td>
+            <td>Neuilly-Plaisance</td>
+            <td>Torcy</td>
+            <td>2026-12-08T09:33:00Z</td>
+            <td>6</td>
+            <td class="status-late">delayed</td>
+            <td>2026-12-08T09:33:00Z</td>
+          </tr>
+          <tr>
+            <td>PL</td>
+            <td>Arriva RP</td>
+            <td><code>AR 50259</code></td>
+            <td>Serock</td>
+            <td>Chojnice</td>
+            <td>2026-12-08T08:02:00Z</td>
+            <td>0</td>
+            <td class="status-ok">on_time</td>
+            <td>2026-12-08T09:34:48Z</td>
+          </tr>
+          <tr>
+            <td>NL</td>
+            <td>ARR</td>
+            <td><code>RE18 18922</code></td>
+            <td>Aachen Hbf</td>
+            <td>Liege-Guillemins</td>
+            <td>2026-12-08T08:17:00Z</td>
+            <td>0</td>
+            <td class="status-ok">on_time</td>
+            <td>2026-12-08T09:35:20Z</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--mu);font-size:14px">Full 1,000-row RFC-4180 sample (200 rows per country: IT, DE, FR, PL, NL): <a href="assets/eu-rail-punctuality-sample-202612.csv" download>eu-rail-punctuality-sample-202612.csv</a> (110 KB).</p>
+
+    <h3 style="margin-top:24px">Real-Time JSON Endpoint: <code>GET /v1/b2b/trains/:number/status</code></h3>
+    <pre>[
+  {
+    "country": "IT",
+    "operator": "Italo NTV",
+    "train": "AV 8111",
+    "train_number": "8111",
+    "date": "2026-12-08",
+    "origin": "MILANO CENTRALE",
+    "destination": "REGGIO DI CALABRIA CENTRALE",
+    "scheduled_departure_utc": "2026-12-08T05:40:00Z",
+    "delay_minutes": 6,
+    "status": "delayed",
+    "updated_at": "2026-12-08T09:30:45Z"
+  },
+  {
+    "country": "DE",
+    "operator": "DB Fernverkehr",
+    "train": "ICE 2090",
+    "train_number": "2090",
+    "date": "2026-12-08",
+    "origin": "Munchen Hbf",
+    "destination": "Frankfurt (Main) Hauptbahnhof",
+    "scheduled_departure_utc": "2026-12-08T06:47:00Z",
+    "delay_minutes": 0,
+    "status": "on_time",
+    "updated_at": "2026-12-08T09:45:44Z"
+  }
+]</pre>
+  </section>
+
+  <section id="pricing">
+    <h2>Self-Serve Pricing</h2>
+    <p class="lead" style="font-size:16px">Validate the schema with the free 1,000-row CSV, start with the 30-day tripwire archive, or provision an API key in 30 minutes.</p>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag warn">Tripwire / Schema Validation</span>
+          <h3>30-Day Normalized 5-Country CSV Archive</h3>
+          <div class="big">$129 USD</div>
+          <p>One-time export covering IT, DE, FR, PL, and NL for the trailing 30 days in one RFC-4180 CSV or Parquet bundle.</p>
+          <ul>
+            <li>Unified 9-column schema across 5 countries</li>
+            <li>Instant delivery via Wise EUR SEPA Instant, PayPal, or Stripe</li>
+            <li>Free 1,000-row live CSV sample available above</li>
+          </ul>
+        </div>
+        <a class="btn alt sm" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order%20-%2030-Day%20CSV%20(%24129)">Order 30-Day CSV ($129)</a>
+      </div>
+
+      <div class="card featured">
+        <div>
+          <span class="tag">Self-Serve Live API</span>
+          <h3>Real-Time Pan-EU Train Status JSON API</h3>
+          <div class="big">$49/mo <span style="font-size:15px;color:var(--mu);font-weight:500">Starter</span></div>
+          <p>Authenticated <code>x-api-key</code> access to <code>/v1/b2b/trains/:number/status</code> across IT, DE, FR, PL, and NL.</p>
+          <ul>
+            <li><strong>Starter ($49/mo):</strong> 50,000 req/mo, self-serve key</li>
+            <li><strong>Pro ($199/mo):</strong> 500,000 req/mo + webhook delay alerts</li>
+            <li>Sub-second JSON response with UTC timestamps</li>
+          </ul>
+        </div>
+        <a class="btn sm" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order%20-%20API%20Plan">Provision API Key ($49 or $199/mo)</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Historical Backfill</span>
+          <h3>Custom Historical Export (3 to 6 Months)</h3>
+          <div class="big">$490 USD</div>
+          <p>One-time bulk export from our 350M+ row ClickHouse and PostgreSQL archives for ML training, corridor benchmarking, or parametric underwriting.</p>
+          <ul>
+            <li>3 to 6 months historical depth across IT, DE, FR, PL, NL</li>
+            <li>Delivered as partitioned Parquet or gzipped CSV</li>
+            <li>EU Partita IVA invoice included</li>
+          </ul>
+        </div>
+        <a class="btn alt sm" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order%20-%20Historical%20Export%20(%24490)">Request Historical Export ($490)</a>
+      </div>
+    </div>
+
+    <div class="pay-strip">
+      <h3>Instant Self-Serve Delivery</h3>
+      <p style="color:var(--mu);margin:6px 0 14px">Email your selected tier (30-Day CSV, Starter API, Pro API, or Custom Historical Export). Payment accepted via <strong>Wise EUR SEPA Instant</strong>, <strong>PayPal</strong>, or <strong>Stripe</strong>. EU Partita IVA invoice issued immediately.</p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order">Email info@treniamo.it to Order</a>
+        <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" rel="noopener">Book Quick Call (Cal.com)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">Contact: <a href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order">info@treniamo.it</a> | <a href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" rel="noopener">Book a call</a> | <a href="advertise.html">Sponsor / Media Kit</a> | <a href="index.html">Engineering Sprints</a></div>
+</footer>
+</body>
+</html>
