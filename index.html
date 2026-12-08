@@ -33,7 +33,8 @@ section{padding:48px 0;border-top:1px solid var(--line)}
 .hub-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:10px}
 @media(min-width:860px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hub-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-color:#2b3542;min-width:0;overflow-wrap:anywhere;padding:14px 16px}
-.hub-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;text-align:center;padding:10px 12px;font-size:14px;white-space:nowrap}
+.hub-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;text-align:center;padding:10px 12px;font-size:14px}
+@media(max-width:480px){.hero .btn{width:100%;text-align:center}}
 .btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
 .btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
@@ -80,7 +81,7 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 </div>
 <div class="card hub-card">
 <div><span class="tag">48h Delivery</span><span class="tag">From $295</span><h3>48h Production Rescue &amp; AI Sprints</h3><p>Fixed-scope TypeScript / Next.js / FastAPI / Supabase fixes (<b>$295</b>), vLLM / CUDA / MCP sprints (<b>$500-$750</b>), or 60-Min AI Systems Audit (<b>$450</b>). EU Partita IVA invoice (Wise / SEPA Instant / PayPal).</p></div>
-<a class="btn hub-cta" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" target="_blank" rel="noopener noreferrer">Book 60-Min AI Audit ($450)</a>
+<a class="btn hub-cta" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" target="_blank" rel="noopener noreferrer">Book AI Audit ($450)</a>
 </div>
 </div>
 </section>
