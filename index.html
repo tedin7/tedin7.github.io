@@ -23,16 +23,16 @@ header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:
 header.top .w{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:8px 20px;flex-wrap:wrap;gap:10px}
 nav{display:flex;flex-wrap:wrap;gap:10px 16px}
 nav a{color:var(--mu);text-decoration:none;font-size:14px;white-space:nowrap}nav a:hover{color:var(--tx)}
-.hero{padding:28px 0 20px}
-h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+.hero{padding:18px 0 14px}
+h1{font-size:clamp(28px,4.5vw,46px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
 h1 span{color:var(--ac)}h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
-.lead{color:var(--mu);font-size:18px;max-width:700px}
+.lead{color:var(--mu);font-size:17px;max-width:700px;margin:8px 0 12px}
 section{padding:48px 0;border-top:1px solid var(--line)}
-.hub-strip{padding:24px 0 32px;border-top:1px solid var(--line)}
-.hub-strip h2{font-size:clamp(21px,2.4vw,25px);margin:0 0 4px}
-.hub-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+.hub-strip{padding:16px 0 24px;border-top:1px solid var(--line)}
+.hub-strip h2{font-size:clamp(20px,2.3vw,24px);margin:0 0 4px}
+.hub-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:12px}
 @media(min-width:860px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.hub-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-color:#2b3542;min-width:0;overflow-wrap:anywhere}
+.hub-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;border-color:#2b3542;min-width:0;overflow-wrap:anywhere;padding:16px 18px}
 .hub-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;text-align:center;padding:10px 12px;font-size:14px;white-space:nowrap}
 .btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
 .btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
@@ -51,7 +51,7 @@ select,input[type=text]{width:100%;background:#0f1318;color:var(--tx);border:1px
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mu);font-weight:500}
 footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
 .hidden{display:none!important}
-.founder{display:flex;align-items:center;gap:14px;margin:0 0 18px}.founder img{width:80px;height:80px;border-radius:14px;border:1px solid var(--line);object-fit:cover;flex-shrink:0}.founder strong{display:block;font-size:16px;color:var(--tx)}.founder span{display:block;font-size:14px;color:var(--mu)}
+.founder{display:flex;align-items:center;gap:14px;margin:0 0 10px}.founder img{width:64px;height:64px;border-radius:14px;border:1px solid var(--line);object-fit:cover;flex-shrink:0}.founder strong{display:block;font-size:16px;color:var(--tx)}.founder span{display:block;font-size:14px;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -64,7 +64,7 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 <span class="tag">Fixed scope</span><span class="tag">48h delivery</span><span class="tag">EU invoicing</span>
 <h1>Ship the boring, high-stakes thing in <span>48 hours</span>.</h1>
 <p class="lead">Fixed-scope engineering sprints for e-invoicing pipelines, Atlassian Forge migrations, and local LLM serving. Written scope first, 50% upfront, working code and handover notes at the end.</p>
-<p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn" href="#calc">Scope and price a sprint</a> <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" rel="noopener">Book 60-min AI audit</a> <a class="btn alt" href="sow-preview.html">See the 1-page Mini-SOW</a></p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0"><a class="btn" href="#calc">Scope and price a sprint</a> <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" rel="noopener">Book 60-Min AI Audit</a> <a class="btn alt" href="sow-preview.html">See the 1-page Mini-SOW</a></p>
 </div>
 
 <section id="available-now" class="hub-strip">
@@ -79,8 +79,8 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 <a class="btn hub-cta" href="rail-data.html">Download Sample &amp; API</a>
 </div>
 <div class="card hub-card">
-<div><span class="tag">48h Delivery</span><span class="tag">From $295</span><h3>48h Production Rescue &amp; AI Sprints</h3><p>Fixed-scope TypeScript / Next.js / FastAPI / Supabase fixes (<b>$295</b>) or vLLM / CUDA / MCP optimization sprints (<b>$500-$750</b>), EU Partita IVA invoice (Wise / SEPA Instant / PayPal).</p></div>
-<a class="btn hub-cta" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" target="_blank" rel="noopener noreferrer">Book 60-Min AI Audit</a>
+<div><span class="tag">48h Delivery</span><span class="tag">From $295</span><h3>48h Production Rescue &amp; AI Sprints</h3><p>Fixed-scope TypeScript / Next.js / FastAPI / Supabase fixes (<b>$295</b>), vLLM / CUDA / MCP sprints (<b>$500-$750</b>), or 60-Min AI Systems Audit (<b>$450</b>). EU Partita IVA invoice (Wise / SEPA Instant / PayPal).</p></div>
+<a class="btn hub-cta" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" target="_blank" rel="noopener noreferrer">Book 60-Min AI Audit ($450)</a>
 </div>
 </div>
 </section>
