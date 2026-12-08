@@ -211,7 +211,7 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
     <p style="color:var(--mu);font-size:14px">Full 1,000-row RFC-4180 sample (200 rows per country: IT, DE, FR, PL, NL): <a href="assets/eu-rail-punctuality-sample-202612.csv" download>eu-rail-punctuality-sample-202612.csv</a> (111 KB).</p>
 
     <h3 style="margin-top:24px">Live B2B JSON Endpoint: <code>GET https://treniamo.it/api/v1/b2b/trains/:number/status</code></h3>
-    <p style="color:var(--mu);font-size:14px;margin:6px 0 10px">Authenticated via <code>Authorization: Bearer trn_...</code> (returns <code>401</code> without key). Multi-country API keys cover IT, DE, FR, PL, and NL.</p>
+    <p style="color:var(--mu);font-size:14px;margin:6px 0 10px"><strong>Italy live today</strong> via <code>Authorization: Bearer trn_...</code> (returns <code>401</code> without key). Try the <a href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">live public JSON demo: https://treniamo.it/api/v1/b2b/demo/train/9612</a>. DE, FR, PL, and NL real-time endpoints are provisioned within 48h on onboarding.</p>
     <pre>curl -s "https://treniamo.it/api/v1/b2b/trains/9612/status?date=2026-12-08" \
   -H "Authorization: Bearer trn_YOUR_API_KEY"
 
@@ -235,12 +235,12 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
     <div class="grid">
       <div class="card">
         <div>
-          <span class="tag warn">Tripwire / Schema Validation</span>
+          <span class="tag warn">5 Countries Live Today (IT, DE, FR, PL, NL)</span>
           <h3>30-Day Normalized 5-Country CSV Archive</h3>
           <div class="big">$129 USD</div>
-          <p>One-time export covering IT, DE, FR, PL, and NL for the trailing 30 days in one RFC-4180 CSV or Parquet bundle.</p>
+          <p>5 countries live today (IT, DE, FR, PL, and NL): one-time export for the trailing 30 days in one RFC-4180 CSV or Parquet bundle.</p>
           <ul>
-            <li>Unified 9-column schema across 5 countries</li>
+            <li>All 5 countries live today in one unified 9-column schema</li>
             <li>Email to order; Wise EUR SEPA Instant, PayPal, or Stripe link sent immediately</li>
             <li>Free 1,000-row live CSV sample available above</li>
           </ul>
@@ -250,12 +250,12 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 
       <div class="card featured">
         <div>
-          <span class="tag">Live JSON API</span>
-          <h3>Real-Time Pan-EU Train Status JSON API</h3>
+          <span class="tag">Italy Live Today | DE/FR/PL/NL in 48h</span>
+          <h3>Real-Time Train Status JSON API</h3>
           <div class="big">$49/mo <span style="font-size:15px;color:var(--mu);font-weight:500">Starter</span></div>
-          <p>Authenticated <code>Bearer trn_...</code> access to <code>/api/v1/b2b/trains/:number/status</code> across IT, DE, FR, PL, and NL.</p>
+          <p>Italy live today via <code>Bearer trn_...</code> at <code>https://treniamo.it/api/v1/b2b/trains/:number/status</code> (<a href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">live public JSON demo</a>). DE, FR, PL, and NL real-time endpoints provisioned within 48h on onboarding.</p>
           <ul>
-            <li><strong>Starter ($49/mo):</strong> 50,000 req/mo</li>
+            <li><strong>Starter ($49/mo):</strong> 50,000 req/mo (Italy live today; DE/FR/PL/NL in 48h)</li>
             <li><strong>Pro ($199/mo):</strong> 500,000 req/mo + webhook delay alerts</li>
             <li>Normalized JSON response with UTC timestamps</li>
           </ul>
