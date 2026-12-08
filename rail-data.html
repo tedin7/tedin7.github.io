@@ -22,7 +22,7 @@ a{color:var(--ac2)}
 code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1318;border-radius:6px;font-size:.86em;color:var(--tx)}
 code{padding:2px 6px;overflow-wrap:anywhere}
 pre{padding:16px;overflow-x:auto;border:1px solid var(--line);margin:14px 0;line-height:1.5}
-.w{max-width:1060px;margin:0 auto;padding:0 20px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
 header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);z-index:10}
 header.top .w{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 @media(max-width:600px){header.top{position:static}}
@@ -50,9 +50,16 @@ section{padding:44px 0;border-top:1px solid var(--line)}
 .big{font-size:28px;color:var(--ac);font-weight:700;line-height:1.2;margin:6px 0}
 .tag{display:inline-block;font-size:12px;color:var(--ac);border:1px solid #1f4a45;border-radius:99px;padding:2px 10px;margin-bottom:8px;width:fit-content}
 .tag.warn{color:var(--warn);border-color:#574315;background:#1a1710}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:16px 0}
-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.table-hint{display:none;justify-content:flex-end;margin:8px 0 6px}
+.table-hint span{display:inline-block;font-size:12px;color:var(--ac);background:#0f1318;border:1px solid #1f4a45;border-radius:99px;padding:3px 10px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0 16px;scrollbar-width:thin;scrollbar-color:#2c3540 #0f1318}
+.table-wrap::-webkit-scrollbar{height:8px}
+.table-wrap::-webkit-scrollbar-track{background:#0f1318;border-radius:99px}
+.table-wrap::-webkit-scrollbar-thumb{background:#2c3540;border-radius:99px;border:2px solid #0f1318}
+table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.35}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+td.station{white-space:normal;min-width:110px}
+@media(max-width:899px){.table-hint{display:flex}table{min-width:820px}td.station{white-space:nowrap}}
 th{color:var(--mu);font-weight:600;background:#0f1318}
 tr:last-child td{border-bottom:0}
 .status-ok{color:var(--ac);font-weight:600}
@@ -126,6 +133,7 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
     <p class="lead" style="font-size:16px">The 5-country CSV export normalizes every observation into 9 identical columns with UTC ISO-8601 timestamps, integer <code>delay_minutes</code> (latest observed delay relative to schedule), and <code>status_normalized</code> (<code>on_time</code> when delay &le; 5 min, <code>delayed</code> when &gt; 5 min, or <code>cancelled</code>).</p>
 
     <h3>Live 5-Row Preview (Captured 2026-12-08 UTC)</h3>
+    <div class="table-hint" aria-hidden="true"><span>Scroll horizontally -&gt;</span></div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -146,8 +154,8 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
             <td>IT</td>
             <td>Italo NTV</td>
             <td><code>AV 8111</code></td>
-            <td>Milano Centrale</td>
-            <td>Reggio Di Calabria Centrale</td>
+            <td class="station">Milano Centrale</td>
+            <td class="station">Reggio Di Calabria Centrale</td>
             <td>2026-12-08T05:40:00Z</td>
             <td>6</td>
             <td class="status-late">delayed</td>
@@ -157,8 +165,8 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
             <td>DE</td>
             <td>DB Fernverkehr</td>
             <td><code>ICE 2090</code></td>
-            <td>München Hbf</td>
-            <td>Frankfurt (Main) Hauptbahnhof</td>
+            <td class="station">München Hbf</td>
+            <td class="station">Frankfurt (Main) Hauptbahnhof</td>
             <td>2026-12-08T06:47:00Z</td>
             <td>0</td>
             <td class="status-ok">on_time</td>
@@ -168,8 +176,8 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
             <td>FR</td>
             <td>SNCF Transilien</td>
             <td><code>Transilien 135100</code></td>
-            <td>Bécon les Bruyères</td>
-            <td>Paris Saint-Lazare</td>
+            <td class="station">Bécon les Bruyères</td>
+            <td class="station">Paris Saint-Lazare</td>
             <td>2026-12-08T09:38:00Z</td>
             <td>0</td>
             <td class="status-ok">on_time</td>
@@ -179,8 +187,8 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
             <td>PL</td>
             <td>Arriva RP</td>
             <td><code>AR 50259</code></td>
-            <td>Serock</td>
-            <td>Chojnice</td>
+            <td class="station">Serock</td>
+            <td class="station">Chojnice</td>
             <td>2026-12-08T08:02:00Z</td>
             <td>0</td>
             <td class="status-ok">on_time</td>
@@ -190,8 +198,8 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
             <td>NL</td>
             <td>NS</td>
             <td><code>Intercity 1126</code></td>
-            <td>Eindhoven Centraal</td>
-            <td>Den Haag Centraal</td>
+            <td class="station">Eindhoven Centraal</td>
+            <td class="station">Den Haag Centraal</td>
             <td>2026-12-08T07:43:00Z</td>
             <td>1</td>
             <td class="status-ok">on_time</td>
