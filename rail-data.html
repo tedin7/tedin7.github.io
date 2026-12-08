@@ -216,17 +216,24 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
     <pre>curl -s "https://treniamo.it/api/v1/b2b/trains/9612/status?date=2026-12-08" \
   -H "Authorization: Bearer trn_YOUR_API_KEY"
 
+# Or test the public no-auth Italy demo:
+curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
+
 {
-  "train": { "number": "9612", "operator": "trenitalia" },
+  "train": {
+    "number": "9612",
+    "operator": "trenitalia",
+    "label": "FR 9612 Battipaglia - Torino Porta Nuova"
+  },
   "date": "2026-12-08",
-  "station": { "id": null, "name": null },
-  "status": "on_time",
-  "scheduled_arrival": "2026-12-08T09:50:00Z",
-  "expected_arrival": "2026-12-08T09:50:00Z",
-  "delay_minutes": 0,
-  "platform": null,
-  "updated_at": "2026-12-08T09:49:12Z",
-  "delay_threshold_minutes": 5
+  "station": { "id": "S00219", "name": "Torino Porta Nuova" },
+  "status": "arrived",
+  "scheduled_arrival": "2026-12-08T12:15:00+01:00",
+  "expected_arrival": "2026-12-08T12:29:30+01:00",
+  "delay_minutes": 15,
+  "platform": { "scheduled": "15", "actual": "15" },
+  "updated_at": "2026-12-08T13:42:40+01:00",
+  "created_at": null
 }</pre>
   </section>
 
