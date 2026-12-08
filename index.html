@@ -23,11 +23,16 @@ header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:
 header.top .w{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:8px 20px;flex-wrap:wrap;gap:10px}
 nav{display:flex;flex-wrap:wrap;gap:10px 16px}
 nav a{color:var(--mu);text-decoration:none;font-size:14px;white-space:nowrap}nav a:hover{color:var(--tx)}
-.hero{padding:72px 0 40px}
+.hero{padding:44px 0 28px}
 h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
 h1 span{color:var(--ac)}h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
 .lead{color:var(--mu);font-size:18px;max-width:700px}
 section{padding:48px 0;border-top:1px solid var(--line)}
+.hub-strip{padding:32px 0 40px;border-top:1px solid var(--line)}
+.hub-grid{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:860px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hub-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-color:#2b3542}
+.hub-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;text-align:center}
 .btn{display:inline-block;background:var(--ac);color:#04201c;font-weight:600;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
 .btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
@@ -58,8 +63,26 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 <span class="tag">Fixed scope</span><span class="tag">48h delivery</span><span class="tag">EU invoicing</span>
 <h1>Ship the boring, high-stakes thing in <span>48 hours</span>.</h1>
 <p class="lead">Fixed-scope engineering sprints for e-invoicing pipelines, Atlassian Forge migrations, and local LLM serving. Written scope first, 50% upfront, working code and handover notes at the end.</p>
-<p><a class="btn" href="#calc">Scope and price a sprint</a> <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" rel="noopener">Book 60-min AI audit</a> <a class="btn alt" href="sow-preview.html">See the 1-page Mini-SOW</a></p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn" href="#calc">Scope and price a sprint</a> <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" rel="noopener">Book 60-min AI audit</a> <a class="btn alt" href="sow-preview.html">See the 1-page Mini-SOW</a></p>
 </div>
+
+<section id="available-now" class="hub-strip">
+<h2>Available This Week: Direct B2B Services, Sponsorships &amp; Live Data</h2>
+<div class="hub-grid">
+<div class="card hub-card">
+<div><span class="tag">Sponsorships</span><span class="tag">From $75/7d</span><h3>Sponsor 647k+ Monthly Users</h3><p>Direct 7-day &amp; 30-day placements on 5 live EU rail trackers (<code>594k PV/mo</code>) &amp; 3 gaming tools (<code>53k+ PV/mo</code>, live LootBar proof). From <b>$75/7d</b>, live in 30 min.</p></div>
+<a class="btn hub-cta" href="advertise.html">View Rate Card</a>
+</div>
+<div class="card hub-card">
+<div><span class="tag">Live Data</span><span class="tag">From $49/mo</span><h3>Pan-EU Rail Data &amp; JSON API</h3><p>Unified 5-country normalized delay schema (<code>IT, DE, FR, PL, NL</code> - 350M+ live observations). Free 1,000-row CSV sample, <b>$129</b> 30-day archive, <b>$49/mo</b> JSON API.</p></div>
+<a class="btn hub-cta" href="rail-data.html">Download Sample &amp; API</a>
+</div>
+<div class="card hub-card">
+<div><span class="tag">48h Delivery</span><span class="tag">From $295</span><h3>48h Production Rescue &amp; AI Sprints</h3><p>Fixed-scope TypeScript/Next.js/FastAPI/Supabase fixes (<b>$295</b>) or vLLM/CUDA/MCP optimization sprints (<b>$500-$750</b>), EU Partita IVA invoice (Wise / SEPA Instant / PayPal).</p></div>
+<a class="btn hub-cta" href="https://cal.com/tommaso-de-rosa-qz04uf/ai-audit-60min" target="_blank" rel="noopener noreferrer">Book 15-Min Triage</a>
+</div>
+</div>
+</section>
 
 <section id="tools"><h2>Free Engineering Tools</h2><p class="lead" style="font-size:16px">Three free tools that run 100% in your browser. Nothing is uploaded.</p><div class="grid" style="margin-top:16px"><div class="card"><span class="tag">Free</span><h3>Connect-to-Forge Readiness Scanner</h3><p>Paste an Atlassian Connect descriptor, see what breaks at end of support (Jan 31, 2027) and the Forge equivalent.</p><p><a class="btn" href="forge-scanner.html">Open scanner</a></p></div><div class="card"><span class="tag">Free</span><h3>1T MoE Hardware and $/M-Token Calculator</h3><p>Cloud multi-GPU hosting versus one 96 GB GPU + 176 GB RAM. Break-even and monthly savings.</p><p><a class="btn" href="moe-calculator.html">Open calculator</a></p></div><div class="card"><span class="tag">Free</span><h3>E-Invoice 2027 Validator</h3><p>Paste UBL / XRechnung, FatturaPA or CII XML. Structural pre-check incl. BR-DE-15 and totals math. Not official certification.</p><p><a class="btn" href="einvoice-validator.html">Open validator</a></p></div></div></section>
 
