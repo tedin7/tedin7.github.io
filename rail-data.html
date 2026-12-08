@@ -25,6 +25,7 @@ pre{padding:16px;overflow-x:auto;border:1px solid var(--line);margin:14px 0;line
 .w{max-width:1060px;margin:0 auto;padding:0 20px}
 header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(6px);z-index:10}
 header.top .w{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+@media(max-width:600px){header.top{position:static}}
 nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 nav a{color:var(--mu);text-decoration:none;font-size:14px;white-space:nowrap}
 nav a:hover,nav a.active{color:var(--tx)}
@@ -121,8 +122,8 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
   </section>
 
   <section id="schema">
-    <h2>One Unified Schema Across All 5 Countries</h2>
-    <p class="lead" style="font-size:16px">Both the CSV export and the JSON API share identical 9-field naming: UTC ISO-8601 timestamps, integer <code>delay_minutes</code> (latest observed delay relative to schedule), and <code>status_normalized</code> (<code>on_time</code> when delay &le; 5 min, <code>delayed</code> when &gt; 5 min, or <code>cancelled</code>).</p>
+    <h2>Normalized 9-Column CSV Schema &amp; Live JSON API</h2>
+    <p class="lead" style="font-size:16px">The 5-country CSV export normalizes every observation into 9 identical columns with UTC ISO-8601 timestamps, integer <code>delay_minutes</code> (latest observed delay relative to schedule), and <code>status_normalized</code> (<code>on_time</code> when delay &le; 5 min, <code>delayed</code> when &gt; 5 min, or <code>cancelled</code>).</p>
 
     <h3>Live 5-Row Preview (Captured 2026-12-08 UTC)</h3>
     <div class="table-wrap">
@@ -201,20 +202,22 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
     </div>
     <p style="color:var(--mu);font-size:14px">Full 1,000-row RFC-4180 sample (200 rows per country: IT, DE, FR, PL, NL): <a href="assets/eu-rail-punctuality-sample-202612.csv" download>eu-rail-punctuality-sample-202612.csv</a> (111 KB).</p>
 
-    <h3 style="margin-top:24px">Real-Time JSON Endpoint: <code>GET /v1/b2b/trains/:number/status</code></h3>
-    <pre>curl -s "https://api.treniamo.it/v1/b2b/trains/8111/status?country=IT&amp;date=2026-12-08" \
-  -H "x-api-key: YOUR_API_KEY"
+    <h3 style="margin-top:24px">Live B2B JSON Endpoint: <code>GET https://treniamo.it/api/v1/b2b/trains/:number/status</code></h3>
+    <p style="color:var(--mu);font-size:14px;margin:6px 0 10px">Authenticated via <code>Authorization: Bearer trn_...</code> (returns <code>401</code> without key). Multi-country API keys cover IT, DE, FR, PL, and NL.</p>
+    <pre>curl -s "https://treniamo.it/api/v1/b2b/trains/9612/status?date=2026-12-08" \
+  -H "Authorization: Bearer trn_YOUR_API_KEY"
 
 {
-  "country": "IT",
-  "operator": "Italo NTV",
-  "train_id": "AV 8111",
-  "origin": "Milano Centrale",
-  "destination": "Reggio Di Calabria Centrale",
-  "scheduled_dep_utc": "2026-12-08T05:40:00Z",
-  "delay_minutes": 6,
-  "status_normalized": "delayed",
-  "observed_at_utc": "2026-12-08T09:30:45Z"
+  "train": { "number": "9612", "operator": "trenitalia" },
+  "date": "2026-12-08",
+  "station": { "id": null, "name": null },
+  "status": "on_time",
+  "scheduled_arrival": "2026-12-08T09:50:00Z",
+  "expected_arrival": "2026-12-08T09:50:00Z",
+  "delay_minutes": 0,
+  "platform": null,
+  "updated_at": "2026-12-08T09:49:12Z",
+  "delay_threshold_minutes": 5
 }</pre>
   </section>
 
@@ -242,7 +245,7 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
           <span class="tag">Live JSON API</span>
           <h3>Real-Time Pan-EU Train Status JSON API</h3>
           <div class="big">$49/mo <span style="font-size:15px;color:var(--mu);font-weight:500">Starter</span></div>
-          <p>Authenticated <code>x-api-key</code> access to <code>/v1/b2b/trains/:number/status</code> across IT, DE, FR, PL, and NL.</p>
+          <p>Authenticated <code>Bearer trn_...</code> access to <code>/api/v1/b2b/trains/:number/status</code> across IT, DE, FR, PL, and NL.</p>
           <ul>
             <li><strong>Starter ($49/mo):</strong> 50,000 req/mo</li>
             <li><strong>Pro ($199/mo):</strong> 500,000 req/mo + webhook delay alerts</li>
