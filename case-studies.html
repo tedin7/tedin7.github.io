@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flagship Engineering Case Studies | Tommaso De Rosa</title>
-<meta name="description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, 9 live EU rail and gaming web apps (710k+ monthly GA4 pageviews plus non-consented EU traffic), and a 4-app Atlassian Forge suite.">
+<meta name="description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, 9 live EU rail and gaming web apps (695k+ monthly GA4 pageviews plus non-consented EU traffic), and a 4-app Atlassian Forge suite.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Flagship Engineering Case Studies | Tommaso De Rosa">
-<meta property="og:description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, 9 live EU rail and gaming web apps (710k+ monthly GA4 pageviews plus non-consented EU traffic), and a 4-app Atlassian Forge suite.">
+<meta property="og:description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, 9 live EU rail and gaming web apps (695k+ monthly GA4 pageviews plus non-consented EU traffic), and a 4-app Atlassian Forge suite.">
 <meta property="og:url" content="https://tedin7.github.io/case-studies.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Flagship Engineering Case Studies">
-<meta name="twitter:description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, 9 live EU rail and gaming web apps (710k+ monthly GA4 pageviews plus non-consented EU traffic), and a 4-app Atlassian Forge suite.">
+<meta name="twitter:description" content="Three shipped systems: a 10.68x compressed 2.2 TB LLM on one GPU, 9 live EU rail and gaming web apps (695k+ monthly GA4 pageviews plus non-consented EU traffic), and a 4-app Atlassian Forge suite.">
 <link rel="canonical" href="https://tedin7.github.io/case-studies.html">
 <style>
 :root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
@@ -62,12 +62,12 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 </div>
 <div class="note"><b>Honest quality cost:</b> 416 paired evaluations show -9.1 pp on HumanEval and -8.8 pp on Standard-364 versus the uncompressed model. Compact is a deployment trade-off, not a free lunch.</div>
 <p>Upstream work: <a href="https://github.com/ggml-org/llama.cpp/issues/33735" rel="noopener">ggml-org/llama.cpp#33735</a>, <a href="https://github.com/antirez/ds4/issues/1390" rel="noopener">antirez/ds4#1390</a>. Try the <a href="moe-calculator.html">MoE calculator</a>.</p></section>
-<section><span class="tag">Live Web Network</span><h2>2. 710k+ monthly GA4 pageviews across 9 live EU rail &amp; gaming web apps</h2>
+<section><span class="tag">Live Web Network</span><h2>2. 695k+ monthly GA4 pageviews across 9 live EU rail &amp; gaming web apps</h2>
 <p class="lead">Six live European rail trackers and three competitive gaming utility apps, operated by one engineer on Hetzner and Cloudflare edge.</p>
 <div class="g">
-<div class="card"><h3>Total Network</h3><div class="big">710k+</div><p>Monthly GA4 pageviews across 9 live web apps (594k+ EU Rail + 115k+ Gaming), plus non-consented EU traffic. Native HTML slots reach 100% of sessions.</p></div>
-<div class="card"><h3>EU Rail (6 Apps)</h3><div class="big">594k+</div><p>Monthly GA4 pageviews across <code>treniamo.it</code> (~388k GA4/Mediavine), <code>zuglive.de</code>, <code>treneamos.com</code>, <code>trainendirect.com</code>, <code>mapapociagow.pl</code>, and <code>waaristmijntrein.com</code>, plus non-consented EU traffic.</p></div>
-<div class="card"><h3>Gaming (3 Apps)</h3><div class="big">115k+</div><p>Monthly GA4 pageviews across <code>mergetacticsbuild.com</code> (~92k), <code>fcclub.gg</code> (~20k), and <code>clashroyaledeck.com</code> (~3.4k).</p></div>
+<div class="card"><h3>Total Network</h3><div class="big">695k+</div><p>Monthly GA4 pageviews across 9 live web apps (640k+ EU Rail + 55k+ Gaming), plus non-consented EU traffic. Native HTML slots reach 100% of sessions.</p></div>
+<div class="card"><h3>EU Rail (6 Apps)</h3><div class="big">640k+</div><p>Monthly GA4 pageviews across <code>treniamo.it</code> (~516k GA4/Mediavine), <code>zuglive.de</code>, <code>treneamos.com</code>, <code>trainendirect.com</code>, <code>mapapociagow.pl</code>, and <code>waaristmijntrein.com</code>, plus non-consented EU traffic.</p></div>
+<div class="card"><h3>Gaming (3 Apps)</h3><div class="big">55k+</div><p>Monthly GA4 pageviews across <code>mergetacticsbuild.com</code> (~34k), <code>fcclub.gg</code> (~18k), and <code>clashroyaledeck.com</code> (~3.3k).</p></div>
 </div>
 <ul><li>Zero-downtime Docker swaps and Cloudflare edge caching in front of live feeds.</li><li>Live delay-refund engine and unified 5-country rail schema (<a href="rail-data.html">EU Rail Data API</a>).</li><li>Self-serve native sponsorships with live LootBar proof (<a href="advertise.html">Sponsor / Media Kit</a>).</li></ul></section>
 <section><span class="tag">Atlassian Forge</span><h2>3. 4-app 100% Forge suite with EU remote compliance</h2>
