@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unified 5-Country EU Rail Delay API &amp; CSV Dataset (IT, DE, FR, PL, NL) | Tommaso De Rosa</title>
-<meta name="description" content="350M+ real EU rail delay observations normalized into one schema across Italy, Germany, France, Poland, and the Netherlands. Download a free 1,000-row live CSV sample.">
+<title>Rail Delay CSV Dataset (France, Netherlands, Canada) + Italy JSON API | Tommaso De Rosa</title>
+<meta name="description" content="Train delay records normalized into one schema for France, the Netherlands and Canada (open-data sources, 2-4 months of history). Download a free 1,000-row CSV sample.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Unified 5-Country EU Rail Delay API &amp; CSV Dataset">
-<meta property="og:description" content="350M+ real EU rail observations across IT, DE, FR, PL, and NL. One normalized schema, zero scraper maintenance. Free 1,000-row live CSV sample.">
+<meta property="og:title" content="Rail Delay CSV Dataset (FR, NL, CA)">
+<meta property="og:description" content="Train delay records for France, the Netherlands and Canada in one normalized schema. Free 1,000-row CSV sample.">
 <meta property="og:url" content="https://tedin7.github.io/rail-data.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Unified 5-Country EU Rail Delay API &amp; CSV Dataset">
-<meta name="twitter:description" content="350M+ real EU rail observations across IT, DE, FR, PL, and NL. Free 1,000-row live CSV sample.">
+<meta name="twitter:title" content="Rail Delay CSV Dataset (FR, NL, CA)">
+<meta name="twitter:description" content="Train delay records for France, the Netherlands and Canada. Free 1,000-row CSV sample.">
 <link rel="canonical" href="https://tedin7.github.io/rail-data.html">
 <style>
 :root{--bg:#0b0d10;--card:#13171c;--line:#252b33;--tx:#e6e9ee;--mu:#9aa4b2;--ac:#5eead4;--ac2:#60a5fa;--warn:#fbbf24}
@@ -86,9 +86,9 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 
 <main class="w">
   <div class="hero">
-    <span class="tag">5-Country CSV Live Today | Italy JSON API Live Today</span>
-    <h1><span>EU Rail Delay</span> 5-Country CSV Archive &amp; Live JSON API</h1>
-    <p class="lead">350M+ real rail observations across Italy, Germany, France, Poland, and the Netherlands normalized into one schema. The 5-country 30-day CSV archive is live today; the Real-Time JSON API is live today for Italy (DE, FR, PL, and NL endpoints provisioned within 48h on onboarding).</p>
+    <span class="tag">FR / NL / CA CSV Available | Italy JSON API Live</span>
+    <h1><span>EU Rail Delay</span> CSV Archive (FR, NL, CA) &amp; Italy JSON API</h1>
+    <p class="lead">Train delay records for France, the Netherlands and Canada, from open-data sources, normalized into one schema. History runs from August 2026 (France), October 2026 (Canada) and November 2026 (Netherlands). The Real-Time JSON API is available for Italy only; we do not offer a real-time API for the other countries yet.</p>
     <div class="cta-row">
       <a class="btn" href="assets/eu-rail-punctuality-sample-202612.csv" download>Download Free 1,000-Row Live CSV Sample</a>
       <a class="btn alt" href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">Try Live Italy JSON Demo</a>
@@ -98,40 +98,30 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
   </div>
 
   <section id="coverage">
-    <h2>5-Country Live Coverage (350M+ Rows Stored)</h2>
+    <h2>Coverage (France, Netherlands, Canada)</h2>
     <p class="lead" style="font-size:16px">Backed by live production ClickHouse and PostgreSQL pipelines powering <code>treniamo.it</code>, <code>zuglive.de</code>, <code>trainendirect.com</code>, <code>mapapociagow.pl</code>, and <code>waaristmijntrein.com</code>.</p>
     <div class="g">
       <div class="card">
-        <span class="tag">Poland (PL)</span>
-        <h3>187.9M+ Rows</h3>
-        <p>PKP Intercity, Polregio, Koleje Mazowieckie, Arriva RP, WKD via <code>mapapociagow.pl</code>.</p>
-      </div>
-      <div class="card">
         <span class="tag">France (FR)</span>
-        <h3>114.8M+ Rows</h3>
-        <p>SNCF TGV, TER, Intercités, RER, Transilien via <code>trainendirect.com</code>.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Germany (DE)</span>
-        <h3>54.4M+ Rows</h3>
-        <p>DB Fernverkehr (ICE/IC/EC), DB Regio, S-Bahn via <code>zuglive.de</code>.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Italy (IT)</span>
-        <h3>Multi-Month Archive</h3>
-        <p>Trenitalia (Frecciarossa, Intercity, Regionale), Italo NTV, Trenord via <code>treniamo.it</code>.</p>
+        <h3>Since Aug 2026</h3>
+        <p>SNCF TGV, TER, Intercit&eacute;s, RER, Transilien. Open data under the ODbL licence (source: SNCF Voyageurs), via <code>trainendirect.com</code>.</p>
       </div>
       <div class="card">
         <span class="tag">Netherlands (NL)</span>
-        <h3>2.6M+ Events</h3>
-        <p>NS Intercity, Sprinter, Arriva NL, Eurostar via <code>waaristmijntrein.com</code>.</p>
+        <h3>Since Nov 2026</h3>
+        <p>NS and regional operators. Open data under CC0 (source: NDOV Loket), via <code>waaristmijntrein.com</code>. Smaller volume than the other countries.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Canada (CA)</span>
+        <h3>Since Oct 2026</h3>
+        <p>GO Transit and exo commuter rail, via <code>trainenroute</code>.</p>
       </div>
     </div>
   </section>
 
   <section id="schema">
     <h2>Normalized 9-Column CSV Schema &amp; Live JSON API</h2>
-    <p class="lead" style="font-size:16px">The 5-country CSV export normalizes every observation into 9 identical columns with UTC ISO-8601 timestamps, integer <code>delay_minutes</code> (latest observed delay relative to schedule), and <code>status_normalized</code> (<code>on_time</code> when delay &le; 5 min, <code>delayed</code> when &gt; 5 min, or <code>cancelled</code>).</p>
+    <p class="lead" style="font-size:16px">The CSV export normalizes every observation into 9 identical columns with UTC ISO-8601 timestamps, integer <code>delay_minutes</code> (latest observed delay relative to schedule), and <code>status_normalized</code> (<code>on_time</code> when delay &le; 5 min, <code>delayed</code> when &gt; 5 min, or <code>cancelled</code>).</p>
 
     <h3>Live 5-Row Preview (Captured 2026-12-08 UTC)</h3>
     <div class="table-hint" aria-hidden="true"><span>Scroll horizontally -&gt;</span></div>
@@ -152,67 +142,45 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
         </thead>
         <tbody>
           <tr>
-            <td>IT</td>
-            <td>Italo NTV</td>
-            <td><code>AV 8111</code></td>
-            <td class="station">Milano Centrale</td>
-            <td class="station">Reggio Di Calabria Centrale</td>
-            <td>2026-12-08T05:40:00Z</td>
-            <td>6</td>
-            <td class="status-late">delayed</td>
-            <td>2026-12-08T09:30:45Z</td>
-          </tr>
-          <tr>
-            <td>DE</td>
-            <td>DB Fernverkehr</td>
-            <td><code>ICE 2090</code></td>
-            <td class="station">München Hbf</td>
-            <td class="station">Frankfurt (Main) Hauptbahnhof</td>
-            <td>2026-12-08T06:47:00Z</td>
-            <td>0</td>
-            <td class="status-ok">on_time</td>
-            <td>2026-12-08T09:45:44Z</td>
-          </tr>
-          <tr>
             <td>FR</td>
-            <td>SNCF Transilien</td>
-            <td><code>Transilien 135100</code></td>
-            <td class="station">Bécon les Bruyères</td>
+            <td>SNCF TER</td>
+            <td><code>TER 13131</code></td>
             <td class="station">Paris Saint-Lazare</td>
-            <td>2026-12-08T09:38:00Z</td>
-            <td>0</td>
-            <td class="status-ok">on_time</td>
-            <td>2026-12-08T09:58:06Z</td>
-          </tr>
-          <tr>
-            <td>PL</td>
-            <td>Arriva RP</td>
-            <td><code>AR 50259</code></td>
-            <td class="station">Serock</td>
-            <td class="station">Chojnice</td>
-            <td>2026-12-08T08:02:00Z</td>
-            <td>0</td>
-            <td class="status-ok">on_time</td>
-            <td>2026-12-08T09:34:48Z</td>
+            <td class="station">Rouen Rive Droite</td>
+            <td>2026-12-11T14:12:00Z</td>
+            <td>40</td>
+            <td class="status-late">delayed</td>
+            <td>2026-12-11T16:22:20Z</td>
           </tr>
           <tr>
             <td>NL</td>
-            <td>NS</td>
-            <td><code>Intercity 1126</code></td>
-            <td class="station">Eindhoven Centraal</td>
-            <td class="station">Den Haag Centraal</td>
-            <td>2026-12-08T07:43:00Z</td>
-            <td>1</td>
+            <td>NSI</td>
+            <td><code>145</code></td>
+            <td class="station">Amsterdam Centraal</td>
+            <td class="station">Berlin Südkreuz</td>
+            <td>2026-11-14T09:00:00Z</td>
+            <td>2</td>
             <td class="status-ok">on_time</td>
-            <td>2026-12-08T09:14:22Z</td>
+            <td>2026-11-14T09:23:00Z</td>
+          </tr>
+          <tr>
+            <td>CA</td>
+            <td>GO</td>
+            <td><code>9026</code></td>
+            <td class="station">Union Station GO</td>
+            <td class="station">Durham College Oshawa GO</td>
+            <td>2026-12-11T22:03:00Z</td>
+            <td>2</td>
+            <td class="status-ok">on_time</td>
+            <td>2026-12-11T22:50:03Z</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p style="color:var(--mu);font-size:14px">Full 1,000-row RFC-4180 sample (200 rows per country: IT, DE, FR, PL, NL): <a href="assets/eu-rail-punctuality-sample-202612.csv" download>eu-rail-punctuality-sample-202612.csv</a> (111 KB).</p>
+    <p style="color:var(--mu);font-size:14px">Full 1,000-row RFC-4180 sample (300 rows France, 350 Netherlands, 350 Canada): <a href="assets/eu-rail-punctuality-sample-202612.csv" download>eu-rail-punctuality-sample-202612.csv</a> (96 KB).</p>
 
     <h3 style="margin-top:24px">Live B2B JSON Endpoint: <code>GET https://treniamo.it/api/v1/b2b/trains/:number/status</code></h3>
-    <p style="color:var(--mu);font-size:14px;margin:6px 0 10px"><strong>Italy live today</strong> via <code>Authorization: Bearer trn_...</code> (returns <code>401</code> without key). Try the <a href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">live public JSON demo: https://treniamo.it/api/v1/b2b/demo/train/9612</a>. DE, FR, PL, and NL real-time endpoints are provisioned within 48h on onboarding.</p>
+    <p style="color:var(--mu);font-size:14px;margin:6px 0 10px"><strong>Italy live today</strong> via <code>Authorization: Bearer trn_...</code> (returns <code>401</code> without key). Try the <a href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">live public JSON demo: https://treniamo.it/api/v1/b2b/demo/train/9612</a>. Real-time endpoints for other countries are not offered yet.</p>
     <pre>curl -s "https://treniamo.it/api/v1/b2b/trains/9612/status?date=2026-12-08" \
   -H "Authorization: Bearer trn_YOUR_API_KEY"
 
@@ -243,12 +211,12 @@ curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
     <div class="grid">
       <div class="card">
         <div>
-          <span class="tag warn">5 Countries Live Today (IT, DE, FR, PL, NL)</span>
-          <h3>30-Day Normalized 5-Country CSV Archive</h3>
+          <span class="tag warn">France, Netherlands, Canada</span>
+          <h3>30-Day Normalized CSV Archive (FR, NL, CA)</h3>
           <div class="big">$129 USD</div>
-          <p>5 countries live today (IT, DE, FR, PL, and NL): one-time export for the trailing 30 days in one RFC-4180 CSV bundle.</p>
+          <p>France, the Netherlands and Canada (open-data sources, cited): one-time export for the trailing 30 days in one RFC-4180 CSV bundle.</p>
           <ul>
-            <li>All 5 countries live today in one unified 9-column schema</li>
+            <li>France, Netherlands and Canada in one unified 9-column schema</li>
             <li>Email to order; Wise EUR SEPA Instant or PayPal link sent same-day (EU business hours)</li>
             <li>Free 1,000-row live CSV sample available above</li>
           </ul>
@@ -258,12 +226,12 @@ curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
 
       <div class="card featured">
         <div>
-          <span class="tag">Italy Live Today | DE/FR/PL/NL in 48h</span>
+          <span class="tag">Italy only</span>
           <h3>Real-Time Train Status JSON API</h3>
           <div class="big">$49/mo <span style="font-size:15px;color:var(--mu);font-weight:500">Starter</span></div>
-          <p>Italy live today via <code>Bearer trn_...</code> at <code>/api/v1/b2b/trains/:number/status</code> (<a href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">live public JSON demo</a>). DE, FR, PL, and NL real-time endpoints provisioned within 48h on onboarding.</p>
+          <p>Italy live today via <code>Bearer trn_...</code> at <code>/api/v1/b2b/trains/:number/status</code> (<a href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">live public JSON demo</a>). No real-time API for other countries yet.</p>
           <ul>
-            <li><strong>Starter ($49/mo):</strong> 50,000 req/mo (Italy live today; DE/FR/PL/NL in 48h)</li>
+            <li><strong>Starter ($49/mo):</strong> 50,000 req/mo (Italy only)</li>
             <li><strong>Pro ($199/mo):</strong> 500,000 req/mo + webhook delay alerts (provisioned on onboarding)</li>
             <li>Normalized JSON response with ISO-8601 timestamps</li>
           </ul>
@@ -276,10 +244,10 @@ curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
           <span class="tag">Historical Backfill</span>
           <h3>Custom Historical Export (3 to 6 Months)</h3>
           <div class="big">$490 USD</div>
-          <p>One-time bulk export from our 350M+ row ClickHouse and PostgreSQL archives for ML training, corridor benchmarking, or parametric underwriting.</p>
+          <p>One-time bulk export from our ClickHouse and PostgreSQL archives (open-data countries only) for ML training, corridor benchmarking, or parametric underwriting.</p>
           <ul>
-            <li>3 to 6 months historical depth across IT, DE, FR, PL, NL</li>
-            <li>Delivered within 24-48h as gzipped CSV</li>
+            <li>2 to 4 months of history, depending on the country (FR, NL, CA)</li>
+            <li>Delivered as a CSV file after your order</li>
             <li>EU Partita IVA invoice included</li>
           </ul>
         </div>
@@ -289,7 +257,7 @@ curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
 
     <div class="pay-strip">
       <h3>Email to Order (Same-Day EU Business Hours)</h3>
-      <p style="color:var(--mu);margin:6px 0 14px">Email your selected tier (30-Day CSV, Starter API, Pro API, or Custom Historical Export). 30-day CSVs and Italy API keys are issued same-day during EU business hours; DE/FR/PL/NL endpoints and custom historical exports are delivered within 24-48h. Payment accepted via <strong>Wise EUR SEPA Instant</strong> or <strong>PayPal</strong>. EU Partita IVA invoice included.</p>
+      <p style="color:var(--mu);margin:6px 0 14px">Email your selected tier (30-Day CSV, Starter API, Pro API, or Custom Historical Export). 30-day CSVs and Italy API keys are issued same-day during EU business hours; custom historical exports are quoted case by case. Payment accepted via <strong>Wise EUR SEPA Instant</strong> or <strong>PayPal</strong>. EU Partita IVA invoice included.</p>
       <div class="cta-row">
         <a class="btn" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order">Email info@treniamo.it to Order</a>
         <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/30min" rel="noopener">Book Intro Call (Cal.com)</a>
