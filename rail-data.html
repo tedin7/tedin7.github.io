@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rail Delay CSV Dataset (France, Netherlands, Canada) + Italy JSON API | Tommaso De Rosa</title>
+<title>Rail Delay CSV Dataset (France, Netherlands, Canada) | Tommaso De Rosa</title>
 <meta name="description" content="Train delay records normalized into one schema for France, the Netherlands and Canada (open-data sources, 2-4 months of history). Download a free 1,000-row CSV sample.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rail Delay CSV Dataset (FR, NL, CA)">
@@ -86,13 +86,12 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
 
 <main class="w">
   <div class="hero">
-    <span class="tag">FR / NL / CA CSV Available | Italy JSON API Live</span>
-    <h1><span>EU Rail Delay</span> CSV Archive (FR, NL, CA) &amp; Italy JSON API</h1>
-    <p class="lead">Train delay records for France, the Netherlands and Canada, from open-data sources, normalized into one schema. History runs from August 2026 (France), October 2026 (Canada) and November 2026 (Netherlands). The Real-Time JSON API is available for Italy only; we do not offer a real-time API for the other countries yet.</p>
+    <span class="tag">FR / NL / CA CSV Available</span>
+    <h1><span>EU Rail Delay</span> CSV Archive (FR, NL, CA)</h1>
+    <p class="lead">Train delay records for France, the Netherlands and Canada, from open-data sources, normalized into one schema. History runs from August 2026 (France), October 2026 (Canada) and November 2026 (Netherlands). We do not offer a real-time API.</p>
     <div class="cta-row">
       <a class="btn" href="assets/eu-rail-punctuality-sample-202612.csv" download>Download Free 1,000-Row Live CSV Sample</a>
-      <a class="btn alt" href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">Try Live Italy JSON Demo</a>
-      <a class="btn alt" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order">Order API Key or CSV ($49+)</a>
+      <a class="btn alt" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20CSV%20Order">Order CSV ($129+)</a>
       <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/30min" rel="noopener">Book Intro Call (Cal.com)</a>
     </div>
   </div>
@@ -120,7 +119,7 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
   </section>
 
   <section id="schema">
-    <h2>Normalized 9-Column CSV Schema &amp; Live JSON API</h2>
+    <h2>Normalized 9-Column CSV Schema</h2>
     <p class="lead" style="font-size:16px">The CSV export normalizes every observation into 9 identical columns with UTC ISO-8601 timestamps, integer <code>delay_minutes</code> (latest observed delay relative to schedule), and <code>status_normalized</code> (<code>on_time</code> when delay &le; 5 min, <code>delayed</code> when &gt; 5 min, or <code>cancelled</code>).</p>
 
     <h3>Live 5-Row Preview (Captured 2026-12-08 UTC)</h3>
@@ -178,36 +177,11 @@ footer{padding:36px 0;color:var(--mu);font-size:14px;border-top:1px solid var(--
       </table>
     </div>
     <p style="color:var(--mu);font-size:14px">Full 1,000-row RFC-4180 sample (300 rows France, 350 Netherlands, 350 Canada): <a href="assets/eu-rail-punctuality-sample-202612.csv" download>eu-rail-punctuality-sample-202612.csv</a> (96 KB).</p>
-
-    <h3 style="margin-top:24px">Live B2B JSON Endpoint: <code>GET https://treniamo.it/api/v1/b2b/trains/:number/status</code></h3>
-    <p style="color:var(--mu);font-size:14px;margin:6px 0 10px"><strong>Italy live today</strong> via <code>Authorization: Bearer trn_...</code> (returns <code>401</code> without key). Try the <a href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">live public JSON demo: https://treniamo.it/api/v1/b2b/demo/train/9612</a>. Real-time endpoints for other countries are not offered yet.</p>
-    <pre>curl -s "https://treniamo.it/api/v1/b2b/trains/9612/status?date=2026-12-08" \
-  -H "Authorization: Bearer trn_YOUR_API_KEY"
-
-# Or test the public no-auth Italy demo:
-curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
-
-{
-  "train": {
-    "number": "9612",
-    "operator": "trenitalia",
-    "label": "FR 9612 Battipaglia - Torino Porta Nuova"
-  },
-  "date": "2026-12-08",
-  "station": { "id": "S00219", "name": "Torino Porta Nuova" },
-  "status": "arrived",
-  "scheduled_arrival": "2026-12-08T12:15:00+01:00",
-  "expected_arrival": "2026-12-08T12:29:30+01:00",
-  "delay_minutes": 15,
-  "platform": { "scheduled": "15", "actual": "15" },
-  "updated_at": "2026-12-08T13:42:40+01:00",
-  "created_at": null
-}</pre>
   </section>
 
   <section id="pricing">
     <h2>Transparent Pricing</h2>
-    <p class="lead" style="font-size:16px">Validate the schema with the free 1,000-row CSV, start with the 30-day archive, or order an API key by email (same-day during EU business hours).</p>
+    <p class="lead" style="font-size:16px">Validate the schema with the free 1,000-row CSV, start with the 30-day archive, or order a historical export by email.</p>
     <div class="grid">
       <div class="card">
         <div>
@@ -221,22 +195,7 @@ curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
             <li>Free 1,000-row live CSV sample available above</li>
           </ul>
         </div>
-        <a class="btn alt sm" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order%20-%2030-Day%20CSV%20(%24129)">Order 30-Day CSV ($129)</a>
-      </div>
-
-      <div class="card featured">
-        <div>
-          <span class="tag">Italy only</span>
-          <h3>Real-Time Train Status JSON API</h3>
-          <div class="big">$49/mo <span style="font-size:15px;color:var(--mu);font-weight:500">Starter</span></div>
-          <p>Italy live today via <code>Bearer trn_...</code> at <code>/api/v1/b2b/trains/:number/status</code> (<a href="https://treniamo.it/api/v1/b2b/demo/train/9612" target="_blank" rel="noopener">live public JSON demo</a>). No real-time API for other countries yet.</p>
-          <ul>
-            <li><strong>Starter ($49/mo):</strong> 50,000 req/mo (Italy only)</li>
-            <li><strong>Pro ($199/mo):</strong> 500,000 req/mo + webhook delay alerts (provisioned on onboarding)</li>
-            <li>Normalized JSON response with ISO-8601 timestamps</li>
-          </ul>
-        </div>
-        <a class="btn sm" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order%20-%20API%20Plan">Order API Key ($49 or $199/mo)</a>
+        <a class="btn alt sm" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20CSV%20Order%20-%2030-Day%20CSV%20(%24129)">Order 30-Day CSV ($129)</a>
       </div>
 
       <div class="card">
@@ -251,15 +210,15 @@ curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
             <li>EU Partita IVA invoice included</li>
           </ul>
         </div>
-        <a class="btn alt sm" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order%20-%20Historical%20Export%20(%24490)">Request Historical Export ($490)</a>
+        <a class="btn alt sm" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20CSV%20Order%20-%20Historical%20Export%20(%24490)">Request Historical Export ($490)</a>
       </div>
     </div>
 
     <div class="pay-strip">
       <h3>Email to Order (Same-Day EU Business Hours)</h3>
-      <p style="color:var(--mu);margin:6px 0 14px">Email your selected tier (30-Day CSV, Starter API, Pro API, or Custom Historical Export). 30-day CSVs and Italy API keys are issued same-day during EU business hours; custom historical exports are quoted case by case. Payment accepted via <strong>Wise EUR SEPA Instant</strong> or <strong>PayPal</strong>. EU Partita IVA invoice included.</p>
+      <p style="color:var(--mu);margin:6px 0 14px">Email your selected tier (30-Day CSV or Custom Historical Export). 30-day CSVs are issued same-day during EU business hours; custom historical exports are quoted case by case. Payment accepted via <strong>Wise EUR SEPA Instant</strong> or <strong>PayPal</strong>. EU Partita IVA invoice included.</p>
       <div class="cta-row">
-        <a class="btn" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order">Email info@treniamo.it to Order</a>
+        <a class="btn" href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20CSV%20Order">Email info@treniamo.it to Order</a>
         <a class="btn alt" href="https://cal.com/tommaso-de-rosa-qz04uf/30min" rel="noopener">Book Intro Call (Cal.com)</a>
       </div>
     </div>
@@ -267,7 +226,7 @@ curl -s "https://treniamo.it/api/v1/b2b/demo/train/9612"
 </main>
 
 <footer>
-  <div class="w">Contact: <a href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20API%20or%20CSV%20Order">info@treniamo.it</a> | <a href="https://cal.com/tommaso-de-rosa-qz04uf/30min" rel="noopener">Book a call</a> | <a href="advertise.html">Sponsor / Media Kit</a> | <a href="index.html">Engineering Sprints</a></div>
+  <div class="w">Contact: <a href="mailto:info@treniamo.it?subject=EU%20Rail%20Data%20CSV%20Order">info@treniamo.it</a> | <a href="https://cal.com/tommaso-de-rosa-qz04uf/30min" rel="noopener">Book a call</a> | <a href="advertise.html">Sponsor / Media Kit</a> | <a href="index.html">Engineering Sprints</a></div>
 </footer>
 </body>
 </html>
